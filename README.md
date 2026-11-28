@@ -9,7 +9,7 @@ from. Each source is pinned to a commit, the version its owner certified (nina-l
 |---|---|---|---|
 | `home-assistant` | full | the home: lights, ventilation, TV, scenes, a room's comfort | [nina-ha-plugin](https://github.com/nina-ai-dev/nina-ha-plugin) |
 | `google-services` | full | her agenda on the person's calendar and tasks, photos, YouTube | [nina-google-plugin](https://github.com/nina-ai-dev/nina-google-plugin) |
-| `android` | endpoints | the tablet's and phone's tools, media player, alarms | built into [nina-pocket](https://github.com/ibnHatab/nina-pocket) |
+| `nina-android` | endpoints | the tablet's and phone's tools, media player, alarms | built into [nina-pocket](https://github.com/ibnHatab/nina-pocket) |
 
 ## Installing
 

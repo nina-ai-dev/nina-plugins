@@ -1,6 +1,9 @@
 {
   "name": "nina-plugins",
-  "owner": {"name": "nina-ai-dev", "url": "https://github.com/nina-ai-dev"},
+  "owner": {
+    "name": "nina-ai-dev",
+    "url": "https://github.com/nina-ai-dev"
+  },
   "description": "Nina's official plugins: certified by their owners in Nina's composition (nina-live docs/design/plugins.md)",
   "plugins": [
     {
@@ -8,7 +11,12 @@
       "description": "the home: its lights, ventilation, TV, scenes and a room's comfort, through Home Assistant",
       "version": "0.1.0",
       "kind": "full",
-      "source": {"source": "github", "repo": "nina-ai-dev/nina-ha-plugin", "ref": "main", "sha": "74a330f046b0abe16877195fb69c4d8c961b53d4"},
+      "source": {
+        "source": "github",
+        "repo": "nina-ai-dev/nina-ha-plugin",
+        "ref": "main",
+        "sha": "74a330f046b0abe16877195fb69c4d8c961b53d4"
+      },
       "homepage": "https://github.com/nina-ai-dev/nina-ha-plugin"
     },
     {
@@ -16,14 +24,22 @@
       "description": "Google: her agenda on the calendar and tasks, the person's photos, YouTube (your own project, personal mode)",
       "version": "0.1.0",
       "kind": "full",
-      "source": {"source": "github", "repo": "nina-ai-dev/nina-google-plugin", "ref": "main", "sha": "cbc98fc7208e0841e5c3c20e675891fe3e511531"},
+      "source": {
+        "source": "github",
+        "repo": "nina-ai-dev/nina-google-plugin",
+        "ref": "main",
+        "sha": "cbc98fc7208e0841e5c3c20e675891fe3e511531"
+      },
       "homepage": "https://github.com/nina-ai-dev/nina-google-plugin"
     },
     {
-      "name": "android",
-      "description": "the tablet's and the phone's own tools: open an app or a page, the media player and the alarms as the music and timers domains' bindings",
+      "name": "nina-android",
+      "description": "the tablet's and the phone's own tools, opening things only (a page, a map, a dialer, an app), and the device's media player as the music domain's backend",
       "kind": "endpoints",
-      "source": {"source": "builtin", "app": "nina-pocket"},
+      "source": {
+        "source": "builtin",
+        "app": "nina-pocket"
+      },
       "homepage": "https://github.com/ibnHatab/nina-pocket"
     }
   ]
