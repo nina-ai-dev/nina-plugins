@@ -1,0 +1,58 @@
+# nina-plugins: Nina's plugin marketplace
+
+The official marketplace of Nina's plugins, organized the way Claude Code's marketplaces are. The listing is
+[`.nina-plugin/marketplace.json`](.nina-plugin/marketplace.json). It names each plugin and says where it comes
+from. Each source is pinned to a commit, the version its owner certified (nina-live
+[`docs/design/plugins.md`](https://github.com/nina-ai-dev/nina-live/blob/main/docs/design/plugins.md)).
+
+| Plugin | Kind | What she gains | Source |
+|---|---|---|---|
+| `home-assistant` | full | the home: lights, ventilation, TV, scenes, a room's comfort | [nina-ha-plugin](https://github.com/nina-ai-dev/nina-ha-plugin) |
+| `google-services` | full | her agenda on the person's calendar and tasks, photos, YouTube | [nina-google-plugin](https://github.com/nina-ai-dev/nina-google-plugin) |
+| `android` | endpoints | the tablet's and phone's tools, media player, alarms | built into [nina-pocket](https://github.com/ibnHatab/nina-pocket) |
+
+## Installing
+
+On a Nina machine, with nina-live's `nina-plugin` (it knows this marketplace already):
+
+```sh
+nina-plugin list -a                            # what is installed, and what the marketplaces offer
+nina-plugin install google-services            # or google-services@nina-plugins
+nina-plugin marketplace add someone/their-plugins   # a side developer's marketplace: your choice to trust it
+nina-plugin install weather@their-plugins
+nina-plugin update                             # fetch the marketplaces again, reinstall at their listed commits
+nina-plugin uninstall weather
+```
+
+An installed plugin loads at her next start, beside the deployment's own plugins (`nina.yaml plugins:`). If both
+name the same plugin, the deployment's entry wins. Today an installed plugin brings its manifest and its cards
+(`web/`, shown on her screens). Its domains join her composition, and its bindings load, once nina-live's
+plugin registry is in place: a plugin's knowledge reaches her rules only when it is certified.
+
+## Your own marketplace
+
+A marketplace is any git repository with a `.nina-plugin/marketplace.json`:
+
+```json
+{"name": "their-plugins", "owner": {"name": "A developer", "url": "https://example.org"},
+ "plugins": [
+   {"name": "weather", "kind": "endpoints", "version": "0.2.0", "description": "the forecast",
+    "source": {"source": "github", "repo": "someone/nina-weather", "ref": "main", "sha": "<40-hex commit>"}},
+   {"name": "chess", "kind": "knowledge", "source": "./plugins/chess"},
+   {"name": "pager", "source": {"source": "git", "url": "https://git.example.org/pager.git", "ref": "v1"}}]}
+```
+
+- **Names:** a plugin's `name` is its `plugin.yaml` name, the key of Nina's registry. Use lowercase letters,
+  digits and `-`, each name once.
+- **Sources:**
+  - `"./path"`: inside the marketplace's own repository;
+  - `{"source": "github", "repo"}` or `{"source": "git", "url"}`, each with an optional `ref`, and a `sha` to pin
+    a certified commit;
+  - `{"source": "builtin", "app"}`: the plugin ships inside an app.
+- **A plugin** is a repository with a `plugin.yaml` at its root. See
+  [nina-ha-plugin's](https://github.com/nina-ai-dev/nina-ha-plugin/blob/main/plugin.yaml) for the parts it can
+  name: domains, interface, world, binding, setup, cards (`web: web/cards.json`).
+- **Checking it:** `python3 scripts/check.py PATH --fetch` checks a listing, fetches each source and compares its
+  `plugin.yaml` name. This repository's CI runs it on every push.
+
+A plugin's cards run on her screens. Add only the marketplaces you trust.

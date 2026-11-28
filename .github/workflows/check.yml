@@ -1,0 +1,15 @@
+# The listing is sound: names, sources, and each source's plugin.yaml at its pinned commit (scripts/check.py).
+name: check
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/check.py . --fetch
