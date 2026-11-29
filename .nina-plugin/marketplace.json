@@ -15,7 +15,7 @@
         "source": "github",
         "repo": "nina-ai-dev/nina-ha-plugin",
         "ref": "main",
-        "sha": "74a330f046b0abe16877195fb69c4d8c961b53d4"
+        "sha": "ec54c36a433b965a652821d445bebc348fc26194"
       },
       "homepage": "https://github.com/nina-ai-dev/nina-ha-plugin"
     },
@@ -28,7 +28,7 @@
         "source": "github",
         "repo": "nina-ai-dev/nina-google-plugin",
         "ref": "main",
-        "sha": "cbc98fc7208e0841e5c3c20e675891fe3e511531"
+        "sha": "b16121d2734789cb56f84639d168e20ff1faf3e1"
       },
       "homepage": "https://github.com/nina-ai-dev/nina-google-plugin"
     },
