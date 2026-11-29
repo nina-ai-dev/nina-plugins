@@ -41,12 +41,18 @@
       "kind": "endpoints",
       "source": {
         "source": "builtin",
-        "app": "nina-pocket"
+        "app": "nina-pocket",
+        "repo": "ibnHatab/nina-pocket",
+        "path": "plugin",
+        "ref": "main",
+        "sha": "8478a7ae10860ad81038cd2d69cf90601b0160b6"
       },
       "homepage": "https://github.com/ibnHatab/nina-pocket",
       "needs": [
-        "android"
-      ]
+        "android",
+        "android-actions/1"
+      ],
+      "version": "0.2.0"
     }
   ]
 }
