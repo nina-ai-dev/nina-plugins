@@ -15,7 +15,7 @@
         "source": "github",
         "repo": "nina-ai-dev/nina-ha-plugin",
         "ref": "main",
-        "sha": "fc476828ea10bb691fc2b231f1b9db10cd24ee64"
+        "sha": "46c6a32d276262f12fafa1d94e9a3ef93fbffc3c"
       },
       "homepage": "https://github.com/nina-ai-dev/nina-ha-plugin",
       "needs": [
