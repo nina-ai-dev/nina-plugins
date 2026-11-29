@@ -6,7 +6,9 @@
 The listing: .nina-plugin/marketplace.json, its name and each plugin's a lowercase name (letters, digits, -), once
 each; each source one Nina knows (a ./path inside the repository, github, git, builtin). With --fetch, each github
 or git source is fetched at its ref (and its pinned sha) and its plugin.yaml must carry the listed name, as
-nina-plugin install requires."""
+nina-plugin install requires; and its web/ cards must talk to Nina only through her panel (/api/do, /api/state,
+/api/events): no Home Assistant service call (callService, callWS, callApi, /api/services), since a card in Home
+Assistant's frontend is handed its hass object and could act around her rules (the user's actuation policy)."""
 import json
 import os
 import re
@@ -31,6 +33,24 @@ def plugin_name(path):
     except OSError as e:
         return "(no plugin.yaml: %s)" % e
     return "(no name)"
+
+
+# a card's way around her rules: Home Assistant's frontend API, its REST services, its websocket
+FORBIDDEN = re.compile(r"\b(callService|callWS|callApi|sendMessagePromise|subscribeMessage)\s*\(|/api/services/|hass\.connection")
+
+
+def cards_ok(name, path):
+    """Its web/ talks to Nina only through her panel."""
+    web = os.path.join(path, "web")
+    for d, _, files in os.walk(web):
+        for f in files:
+            if not f.endswith((".js", ".mjs", ".html", ".json")):
+                continue
+            fp = os.path.join(d, f)
+            for i, line in enumerate(open(fp, encoding="utf-8", errors="replace"), 1):
+                if FORBIDDEN.search(line):
+                    fail("%s: %s:%d calls Home Assistant directly (cards talk to Nina only through her panel: /api/do)"
+                         % (name, os.path.relpath(fp, path), i))
 
 
 def main():
@@ -59,6 +79,7 @@ def main():
                 fail("%s: its path leaves the marketplace" % n)
             if plugin_name(p) != n:
                 fail("%s: %s's plugin.yaml names %s" % (n, s["path"], plugin_name(p)))
+            cards_ok(n, p)
         elif kind in ("github", "git"):
             url = s.get("url") or ("https://github.com/%s.git" % s.get("repo", ""))
             if kind == "github" and not re.match(r"^[\w.-]+/[\w.-]+$", s.get("repo", "")):
@@ -73,9 +94,20 @@ def main():
                         subprocess.run(["git", "-C", d, "checkout", "-q", s["sha"]], check=True)
                     if plugin_name(d) != n:
                         fail("%s: %s's plugin.yaml names %s" % (n, url, plugin_name(d)))
+                    cards_ok(n, d)
         elif kind == "builtin":
             if not s.get("app"):
                 fail("%s: a builtin names its app" % n)
+            if fetch and s.get("repo"): # its data part: the folder installed from here
+                with tempfile.TemporaryDirectory() as d:
+                    subprocess.run(["git", "clone", "-q"] + (["--branch", s["ref"]] if s.get("ref") else [])
+                                   + ["https://github.com/%s.git" % s["repo"], d], check=True)
+                    if s.get("sha"):
+                        subprocess.run(["git", "-C", d, "checkout", "-q", s["sha"]], check=True)
+                    sub = os.path.normpath(os.path.join(d, s.get("path", "")))
+                    if plugin_name(sub) != n:
+                        fail("%s: its data part's plugin.yaml names %s" % (n, plugin_name(sub)))
+                    cards_ok(n, sub)
         else:
             fail("%s: source %r (./path, github, git, builtin)" % (n, kind))
         print("ok  %-20s %-9s %s" % (n, e.get("kind", ""), kind))

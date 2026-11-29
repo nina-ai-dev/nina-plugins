@@ -15,7 +15,7 @@
         "source": "github",
         "repo": "nina-ai-dev/nina-ha-plugin",
         "ref": "main",
-        "sha": "ec54c36a433b965a652821d445bebc348fc26194"
+        "sha": "fc476828ea10bb691fc2b231f1b9db10cd24ee64"
       },
       "homepage": "https://github.com/nina-ai-dev/nina-ha-plugin",
       "needs": [
@@ -53,6 +53,19 @@
         "android-actions/1"
       ],
       "version": "0.2.0"
+    },
+    {
+      "name": "communication",
+      "description": "her own chat on your WhatsApp number: messages to and from her, the groups she reads (a linked device)",
+      "version": "0.1.0",
+      "kind": "endpoints",
+      "source": {
+        "source": "github",
+        "repo": "nina-ai-dev/nina-communication-plugin",
+        "ref": "main",
+        "sha": "24272ff62481d73ad0dbcabd0c8548a37de65ce5"
+      },
+      "homepage": "https://github.com/nina-ai-dev/nina-communication-plugin"
     }
   ]
 }
