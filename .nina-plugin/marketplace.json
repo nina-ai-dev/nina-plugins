@@ -17,7 +17,10 @@
         "ref": "main",
         "sha": "ec54c36a433b965a652821d445bebc348fc26194"
       },
-      "homepage": "https://github.com/nina-ai-dev/nina-ha-plugin"
+      "homepage": "https://github.com/nina-ai-dev/nina-ha-plugin",
+      "needs": [
+        "hass"
+      ]
     },
     {
       "name": "google-services",
@@ -40,7 +43,10 @@
         "source": "builtin",
         "app": "nina-pocket"
       },
-      "homepage": "https://github.com/ibnHatab/nina-pocket"
+      "homepage": "https://github.com/ibnHatab/nina-pocket",
+      "needs": [
+        "android"
+      ]
     }
   ]
 }
