@@ -15,7 +15,7 @@
         "source": "github",
         "repo": "nina-ai-dev/nina-ha-plugin",
         "ref": "main",
-        "sha": "17649f214080bc291574e14bc98476f0670677e4"
+        "sha": "e89bfce7d32fd6ccf7518799ba34a288d9aaf7f6"
       },
       "homepage": "https://github.com/nina-ai-dev/nina-ha-plugin"
     },
@@ -28,7 +28,7 @@
         "source": "github",
         "repo": "nina-ai-dev/nina-google-plugin",
         "ref": "main",
-        "sha": "b16121d2734789cb56f84639d168e20ff1faf3e1"
+        "sha": "4a15b7e5e98f6ac565dbb62140e8e6b832c3fadf"
       },
       "homepage": "https://github.com/nina-ai-dev/nina-google-plugin"
     },
@@ -42,7 +42,7 @@
         "repo": "ibnHatab/nina-pocket",
         "path": "plugin",
         "ref": "main",
-        "sha": "8478a7ae10860ad81038cd2d69cf90601b0160b6"
+        "sha": "c9015ef94c19d9dff81d0e5a7a04dd15d3cea7b6"
       },
       "homepage": "https://github.com/ibnHatab/nina-pocket",
       "needs": [
