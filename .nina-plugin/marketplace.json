@@ -22,13 +22,13 @@
     {
       "name": "google-services",
       "description": "Google: her agenda on the calendar and tasks, the person's photos, YouTube (your own project, personal mode)",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "kind": "full",
       "source": {
         "source": "github",
         "repo": "nina-ai-dev/nina-google-plugin",
         "ref": "main",
-        "sha": "f285f80bd8b0353b20469111ff292d42dd860043"
+        "sha": "df3282326092605a254cbff60522877c5ae6b4bb"
       },
       "homepage": "https://github.com/nina-ai-dev/nina-google-plugin"
     },
@@ -54,13 +54,13 @@
     {
       "name": "communication",
       "description": "her own chat on your WhatsApp number: messages to and from her, the groups she reads (a linked device)",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "kind": "endpoints",
       "source": {
         "source": "github",
         "repo": "nina-ai-dev/nina-communication-plugin",
         "ref": "main",
-        "sha": "47c1ec03eb63a362215fd73445dba2b478773ad3"
+        "sha": "937f3285862039e72f2e925fc40a9b73e45a0bbf"
       },
       "homepage": "https://github.com/nina-ai-dev/nina-communication-plugin"
     }
