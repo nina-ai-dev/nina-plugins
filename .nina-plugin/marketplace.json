@@ -21,14 +21,14 @@
     },
     {
       "name": "google-services",
-      "description": "Google: her Calendar and Tasks through Google's own Workspace MCP servers (your own project, personal mode)",
-      "version": "0.3.0",
+      "description": "Google: her Calendar, Tasks and Gmail through Google's own MCP servers; YouTube on her screen and the Photos picker (your own project, personal mode)",
+      "version": "0.4.0",
       "kind": "full",
       "source": {
         "source": "github",
         "repo": "nina-ai-dev/nina-google-plugin",
         "ref": "main",
-        "sha": "5599f1e72e75af8cd23e686637ad53f0ab2b5e2c"
+        "sha": "131fcd9d65ee38b43ec2c10fdd7c561433f932e7"
       },
       "homepage": "https://github.com/nina-ai-dev/nina-google-plugin"
     },
