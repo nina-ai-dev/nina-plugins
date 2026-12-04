@@ -8,14 +8,14 @@
   "plugins": [
     {
       "name": "home-assistant",
-      "description": "the home: its lights, ventilation, TV, scenes and a room's comfort, through Home Assistant",
-      "version": "0.1.0",
+      "description": "the home: its lights, ventilation, TV, scenes and a room's comfort, through Home Assistant (its own process: Home Assistant, the plugin and Nina three separate parts)",
+      "version": "0.2.0",
       "kind": "full",
       "source": {
         "source": "github",
         "repo": "nina-ai-dev/nina-ha-plugin",
         "ref": "main",
-        "sha": "c7dd64c0d9ceb73fa7578c75003e76dc60173166"
+        "sha": "67f5396d4b59a7388362754f494f07a69c98dea5"
       },
       "homepage": "https://github.com/nina-ai-dev/nina-ha-plugin"
     },
