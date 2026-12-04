@@ -21,14 +21,14 @@
     },
     {
       "name": "google-services",
-      "description": "Google: her agenda on the calendar and tasks, the person's photos, YouTube (your own project, personal mode)",
-      "version": "0.2.0",
+      "description": "Google: her Calendar and Tasks through Google's own Workspace MCP servers (your own project, personal mode)",
+      "version": "0.3.0",
       "kind": "full",
       "source": {
         "source": "github",
         "repo": "nina-ai-dev/nina-google-plugin",
         "ref": "main",
-        "sha": "df3282326092605a254cbff60522877c5ae6b4bb"
+        "sha": "5599f1e72e75af8cd23e686637ad53f0ab2b5e2c"
       },
       "homepage": "https://github.com/nina-ai-dev/nina-google-plugin"
     },
