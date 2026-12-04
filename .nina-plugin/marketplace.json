@@ -9,13 +9,13 @@
     {
       "name": "home-assistant",
       "description": "the home: its lights, ventilation, TV, scenes and a room's comfort, through Home Assistant (its own process: Home Assistant, the plugin and Nina three separate parts)",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "kind": "full",
       "source": {
         "source": "github",
         "repo": "nina-ai-dev/nina-ha-plugin",
         "ref": "main",
-        "sha": "67f5396d4b59a7388362754f494f07a69c98dea5"
+        "sha": "225b7cf30bf5d50de5a549b1b4177e52f02e11f5"
       },
       "homepage": "https://github.com/nina-ai-dev/nina-ha-plugin"
     },
@@ -28,7 +28,7 @@
         "source": "github",
         "repo": "nina-ai-dev/nina-google-plugin",
         "ref": "main",
-        "sha": "4dd09e12ccad29039df2196ff351fa7e94c8e0fb"
+        "sha": "58a96b7233949ad7fbc354aa05be74d94c4e79fd"
       },
       "homepage": "https://github.com/nina-ai-dev/nina-google-plugin"
     },
@@ -60,7 +60,7 @@
         "source": "github",
         "repo": "nina-ai-dev/nina-communication-plugin",
         "ref": "main",
-        "sha": "937f3285862039e72f2e925fc40a9b73e45a0bbf"
+        "sha": "b3d635e199c43664e4cc3612c47d388fa6a84854"
       },
       "homepage": "https://github.com/nina-ai-dev/nina-communication-plugin"
     },
