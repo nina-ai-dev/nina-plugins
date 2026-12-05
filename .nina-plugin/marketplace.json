@@ -80,13 +80,13 @@
     {
       "name": "tuya",
       "description": "Your Tuya devices: lights, switches and sensors from your Smart Life account",
-      "version": "0.4.0",
+      "version": "0.5.0",
       "kind": "endpoints",
       "source": {
         "source": "github",
         "repo": "nina-ai-dev/nina-tuya-plugin",
         "ref": "main",
-        "sha": "19fda7f8c26164039d50f109a5304bb261de6ccb"
+        "sha": "306d0889dec611634b03aa533c97f08add5ae691"
       },
       "homepage": "https://github.com/nina-ai-dev/nina-tuya-plugin"
     },
