@@ -80,13 +80,13 @@
     {
       "name": "tuya",
       "description": "your Tuya sensors: temperature, humidity and battery, from your Smart Life account (its user code and a QR code); a module in her process",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "kind": "endpoints",
       "source": {
         "source": "github",
         "repo": "nina-ai-dev/nina-tuya-plugin",
         "ref": "main",
-        "sha": "1090e2f302194ad7ee19e47a8b7b3be8ae801dbe"
+        "sha": "e907ea7d7228048cb3cbaea81fe8c8dda5965fa7"
       },
       "homepage": "https://github.com/nina-ai-dev/nina-tuya-plugin"
     },
