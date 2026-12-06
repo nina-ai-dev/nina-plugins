@@ -91,6 +91,18 @@
       "homepage": "https://github.com/nina-ai-dev/nina-tuya-plugin"
     },
     {
+      "name": "prana",
+      "kind": "endpoints",
+      "version": "0.2.0",
+      "description": "Your Prana ventilation units: on, off, night and boost on your local Wi-Fi (their own API, no account); each unit in its room, one of her home's providers (its own process)",
+      "source": {
+        "source": "github",
+        "repo": "nina-ai-dev/nina-prana-plugin",
+        "ref": "main",
+        "sha": "f9dd3debed609bec94b117eade13010bba8c7998"
+      }
+    },
+    {
       "name": "office-worker",
       "kind": "knowledge",
       "version": "0.1.0",
