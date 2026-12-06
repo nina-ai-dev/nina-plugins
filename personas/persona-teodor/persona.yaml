@@ -1,0 +1,10 @@
+name: teodor
+said: Teodor
+stands_in: true
+names: [Teodor]
+voice: {default: Achird, alternative: Charon}
+character: persona.md
+temperament: temperament.yaml
+face: face
+wake: wake/wake.yaml
+credit: "Teodor · MODEL 10 · #slopcore · AI-generated"

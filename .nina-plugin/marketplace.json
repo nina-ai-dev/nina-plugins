@@ -114,6 +114,56 @@
         "sha": "1c862801445aa61a6072dae10822bd71feb21ff4"
       },
       "homepage": "https://github.com/nina-ai-dev/nina-office-worker"
+    },
+    {
+      "name": "persona-elio",
+      "kind": "persona",
+      "version": "0.1.0",
+      "description": "Elio: stands in for Nina a while — one head, her own voice (Enceladus), temperament and wake word. Elio · MODEL 07 · #slopcore · AI-generated",
+      "source": {
+        "source": "path",
+        "path": "personas/persona-elio"
+      }
+    },
+    {
+      "name": "persona-juliette",
+      "kind": "persona",
+      "version": "0.1.0",
+      "description": "Juliette: stands in for Nina a while — one head, her own voice (Laomedeia), temperament and wake word. Juliette · MODEL 03 · #slopcore · AI-generated",
+      "source": {
+        "source": "path",
+        "path": "personas/persona-juliette"
+      }
+    },
+    {
+      "name": "persona-silas",
+      "kind": "persona",
+      "version": "0.1.0",
+      "description": "Silas: stands in for Nina a while — one head, her own voice (Algenib), temperament and wake word. Silas · MODEL 02 · #slopcore · AI-generated",
+      "source": {
+        "source": "path",
+        "path": "personas/persona-silas"
+      }
+    },
+    {
+      "name": "persona-solenne",
+      "kind": "persona",
+      "version": "0.1.0",
+      "description": "Solenne: stands in for Nina a while — one head, her own voice (Achernar), temperament and wake word. Solenne · solenne.gallery · CC0 · AI-generated",
+      "source": {
+        "source": "path",
+        "path": "personas/persona-solenne"
+      }
+    },
+    {
+      "name": "persona-teodor",
+      "kind": "persona",
+      "version": "0.1.0",
+      "description": "Teodor: stands in for Nina a while — one head, her own voice (Achird), temperament and wake word. Teodor · MODEL 10 · #slopcore · AI-generated",
+      "source": {
+        "source": "path",
+        "path": "personas/persona-teodor"
+      }
     }
   ]
 }

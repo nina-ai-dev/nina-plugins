@@ -1,0 +1,2 @@
+model: silas.onnx
+threshold: 0.95   # measured 2026-12-06 (wake/RESULTS.md): false wakes at most 0.1 an hour on openWakeWord validation audio

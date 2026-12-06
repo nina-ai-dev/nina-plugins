@@ -1,0 +1,10 @@
+name: elio
+said: Elio
+stands_in: true
+names: [Elio]
+voice: {default: Enceladus, alternative: Umbriel}
+character: persona.md
+temperament: temperament.yaml
+face: face
+wake: wake/wake.yaml
+credit: "Elio · MODEL 07 · #slopcore · AI-generated"

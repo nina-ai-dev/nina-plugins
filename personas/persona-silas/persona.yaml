@@ -1,0 +1,10 @@
+name: silas
+said: Silas
+stands_in: true
+names: [Silas]
+voice: {default: Algenib, alternative: Orus}
+character: persona.md
+temperament: temperament.yaml
+face: face
+wake: wake/wake.yaml
+credit: "Silas · MODEL 02 · #slopcore · AI-generated"

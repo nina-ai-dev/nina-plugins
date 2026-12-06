@@ -1,0 +1,2 @@
+model: teodor.onnx
+threshold: 0.6   # measured 2026-12-06 (wake/RESULTS.md): false wakes at most 0.1 an hour on openWakeWord validation audio

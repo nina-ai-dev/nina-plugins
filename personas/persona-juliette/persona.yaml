@@ -1,0 +1,10 @@
+name: juliette
+said: Juliette
+stands_in: true
+names: [Juliette]
+voice: {default: Laomedeia, alternative: Autonoe}
+character: persona.md
+temperament: temperament.yaml
+face: face
+wake: wake/wake.yaml
+credit: "Juliette · MODEL 03 · #slopcore · AI-generated"

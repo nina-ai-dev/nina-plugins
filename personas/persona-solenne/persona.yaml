@@ -1,0 +1,10 @@
+name: solenne
+said: Solenne
+stands_in: true
+names: [Solenne]
+voice: {default: Achernar, alternative: Vindemiatrix}
+character: persona.md
+temperament: temperament.yaml
+face: face
+wake: wake/wake.yaml
+credit: "Solenne · solenne.gallery · CC0 · AI-generated"
