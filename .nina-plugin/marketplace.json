@@ -35,13 +35,13 @@
     {
       "name": "google-services",
       "description": "Google: one search across your Gmail, Drive, Calendar and Chat; Calendar, Tasks and Gmail through Google's own MCP servers; YouTube on her screen and the Photos picker (your own project, personal mode)",
-      "version": "0.6.0",
+      "version": "0.7.0",
       "kind": "full",
       "source": {
         "source": "github",
         "repo": "nina-ai-dev/nina-google-plugin",
         "ref": "main",
-        "sha": "5a729b50238f48acf71f5953f27b827e0f8260c8"
+        "sha": "caa7610288e42905e978d4799006ae942fa70b96"
       },
       "homepage": "https://github.com/nina-ai-dev/nina-google-plugin"
     },
@@ -52,12 +52,12 @@
       "source": {
         "source": "builtin",
         "app": "nina-pocket",
-        "repo": "ibnHatab/nina-pocket",
+        "repo": "nina-ai-dev/nina-pocket",
         "path": "plugin",
         "ref": "main",
         "sha": "c9015ef94c19d9dff81d0e5a7a04dd15d3cea7b6"
       },
-      "homepage": "https://github.com/ibnHatab/nina-pocket",
+      "homepage": "https://github.com/nina-ai-dev/nina-pocket",
       "needs": [
         "android",
         "android-actions/1"
@@ -101,6 +101,19 @@
         "ref": "main",
         "sha": "f9dd3debed609bec94b117eade13010bba8c7998"
       }
+    },
+    {
+      "name": "host",
+      "kind": "endpoints",
+      "version": "0.2.0",
+      "description": "this machine: how warm the computer Nina runs on is, against a limit you set (75 °C by default); and whether the owner's paired phone (Nina Pocket) is near it",
+      "source": {
+        "source": "github",
+        "repo": "nina-ai-dev/nina-host-plugin",
+        "ref": "main",
+        "sha": "8b5d41f563727a84dfa52bf748d4f2ebe495e2f7"
+      },
+      "homepage": "https://github.com/nina-ai-dev/nina-host-plugin"
     },
     {
       "name": "office-worker",
