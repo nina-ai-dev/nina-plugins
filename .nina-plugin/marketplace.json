@@ -93,13 +93,13 @@
     {
       "name": "prana",
       "kind": "endpoints",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "description": "Your Prana ventilation units: on, off, night and boost on your local Wi-Fi (their own API, no account); each unit in its room, one of her home's providers (its own process)",
       "source": {
         "source": "github",
         "repo": "nina-ai-dev/nina-prana-plugin",
         "ref": "main",
-        "sha": "f9dd3debed609bec94b117eade13010bba8c7998"
+        "sha": "db15786328ba8eb7f2ad6a4ffcbadc02fea977b2"
       }
     },
     {
