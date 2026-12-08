@@ -67,13 +67,13 @@
     {
       "name": "communication",
       "description": "her own chat on your WhatsApp number: messages to and from her, the groups she reads (a linked device)",
-      "version": "0.3.1",
+      "version": "0.3.2",
       "kind": "endpoints",
       "source": {
         "source": "github",
         "repo": "nina-ai-dev/nina-communication-plugin",
         "ref": "main",
-        "sha": "86e43d4d28c1b7f031f5d02c728c77fff5ac59c6"
+        "sha": "71f751cc01e67a50ace41cb25a233c6065ef4ad0"
       },
       "homepage": "https://github.com/nina-ai-dev/nina-communication-plugin"
     },
