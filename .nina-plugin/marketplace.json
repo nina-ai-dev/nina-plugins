@@ -80,13 +80,13 @@
     {
       "name": "tuya",
       "description": "Your Tuya devices: lights, switches and sensors from your Smart Life account",
-      "version": "0.5.3",
+      "version": "0.5.4",
       "kind": "endpoints",
       "source": {
         "source": "github",
         "repo": "nina-ai-dev/nina-tuya-plugin",
         "ref": "main",
-        "sha": "9c3a8fa97e489dec1f8d07d18d74b08943f7e78d"
+        "sha": "9d30f2970d5e7640a8ac72c63541b50f119628cd"
       },
       "homepage": "https://github.com/nina-ai-dev/nina-tuya-plugin"
     },
@@ -105,26 +105,26 @@
     {
       "name": "host",
       "kind": "endpoints",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "description": "this machine: how warm the computer Nina runs on is, against a limit you set (75 °C by default); and whether the owner's paired phone (Nina Pocket) is near it",
       "source": {
         "source": "github",
         "repo": "nina-ai-dev/nina-host-plugin",
         "ref": "main",
-        "sha": "8b5d41f563727a84dfa52bf748d4f2ebe495e2f7"
+        "sha": "58c98dcce79bbeb670a2043aa097a13abb446d79"
       },
       "homepage": "https://github.com/nina-ai-dev/nina-host-plugin"
     },
     {
       "name": "office-worker",
       "kind": "knowledge",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "description": "Studio communication assistant and community organizer",
       "source": {
         "source": "github",
         "repo": "nina-ai-dev/nina-office-worker",
         "ref": "main",
-        "sha": "ed17a24deb6b982a0ee0c233f811d3b4d984c095"
+        "sha": "522b326a975d801ac3aff4ab8ca80bb8cc3bb4e1"
       },
       "homepage": "https://github.com/nina-ai-dev/nina-office-worker"
     },
