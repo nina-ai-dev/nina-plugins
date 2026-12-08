@@ -22,26 +22,26 @@
     {
       "name": "home-assistant",
       "description": "the home's devices: lights, ventilation, TV, scenes and a room's comfort, through Home Assistant; it provides the home the Household plugin binds (its own process)",
-      "version": "0.4.1",
+      "version": "0.5.0",
       "kind": "full",
       "source": {
         "source": "github",
         "repo": "nina-ai-dev/nina-ha-plugin",
         "ref": "main",
-        "sha": "46462580dae65966ae37dbad761c4912e07fb685"
+        "sha": "ffbba2fef9fb18d98498fffae1a484ab8aa8cfd3"
       },
       "homepage": "https://github.com/nina-ai-dev/nina-ha-plugin"
     },
     {
       "name": "google-services",
       "description": "Google: one search across your Gmail, Drive, Calendar and Chat; Calendar, Tasks and Gmail through Google's own MCP servers; YouTube on her screen and the Photos picker (your own project, personal mode)",
-      "version": "0.7.0",
+      "version": "0.8.0",
       "kind": "full",
       "source": {
         "source": "github",
         "repo": "nina-ai-dev/nina-google-plugin",
         "ref": "main",
-        "sha": "caa7610288e42905e978d4799006ae942fa70b96"
+        "sha": "6fb2d2f4c33f024487d3ed8052ebe20edf116464"
       },
       "homepage": "https://github.com/nina-ai-dev/nina-google-plugin"
     },
