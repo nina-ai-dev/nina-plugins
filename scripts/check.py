@@ -8,7 +8,9 @@ each; each source one Nina knows (a ./path inside the repository, github, git, b
 or git source is fetched at its ref (and its pinned sha) and its plugin.yaml must carry the listed name, as
 nina-plugin install requires; and its web/ cards must talk to Nina only through her panel (/api/do, /api/state,
 /api/events): no Home Assistant service call (callService, callWS, callApi, /api/services), since a card in Home
-Assistant's frontend is handed its hass object and could act around her rules (the user's actuation policy)."""
+Assistant's frontend is handed its hass object and could act around her rules (the user's actuation policy). A plugin
+whose plugin.yaml declares a process (process: exec:) and no module (module: wasm:) fails: Nina runs modules only
+since 2026-12-09 (plugin-unification), and refuses such a plugin at install."""
 import json
 import os
 import re
@@ -33,6 +35,33 @@ def plugin_name(path):
     except OSError as e:
         return "(no plugin.yaml: %s)" % e
     return "(no name)"
+
+
+def code_form(path):
+    """Its plugin.yaml's code: (a process's exec, a module's wasm), each "" when it declares none."""
+    top, form = "", {"process": "", "module": ""}
+    try:
+        for line in open(os.path.join(path, "plugin.yaml")):
+            m = re.match(r"^([A-Za-z_]+):", line)
+            if m:
+                top = m.group(1)
+                inline = re.search(r"\b(exec|wasm):\s*['\"]?([^'\",}\s#]+)", line)
+                if top in form and inline:
+                    form[top] = inline.group(2)
+                continue
+            m = re.match(r"^\s+(exec|wasm):\s*['\"]?([^'\"#\s]+)", line)
+            if m and top in form:
+                form[top] = m.group(2)
+    except OSError:
+        pass
+    return form["process"], form["module"]
+
+
+def runs(name, path):
+    """Its code runs on today's Nina: a module, or none (knowledge, a persona)."""
+    proc, mod = code_form(path)
+    if proc and not mod:
+        fail("%s: a plugin process (process: exec: %s) and no module: Nina runs modules only (module: wasm:)" % (name, proc))
 
 
 # a card's way around her rules: Home Assistant's frontend API, its REST services, its websocket
@@ -80,6 +109,7 @@ def main():
             if plugin_name(p) != n:
                 fail("%s: %s's plugin.yaml names %s" % (n, s["path"], plugin_name(p)))
             cards_ok(n, p)
+            runs(n, p)
         elif kind in ("github", "git"):
             url = s.get("url") or ("https://github.com/%s.git" % s.get("repo", ""))
             if kind == "github" and not re.match(r"^[\w.-]+/[\w.-]+$", s.get("repo", "")):
@@ -95,6 +125,7 @@ def main():
                     if plugin_name(d) != n:
                         fail("%s: %s's plugin.yaml names %s" % (n, url, plugin_name(d)))
                     cards_ok(n, d)
+                    runs(n, d)
         elif kind == "builtin":
             if not s.get("app"):
                 fail("%s: a builtin names its app" % n)
