@@ -131,13 +131,13 @@
     {
       "name": "office-worker",
       "kind": "knowledge",
-      "version": "0.3.1",
+      "version": "0.4.0",
       "description": "Studio communication assistant and community organizer",
       "source": {
         "source": "github",
         "repo": "nina-ai-dev/nina-office-worker",
         "ref": "main",
-        "sha": "5f6719e2d23cae7b4008fdb2601b8c4885b8ef6a"
+        "sha": "d80252f762bff5b772ad6ebdb9ca8434618b7eb1"
       },
       "homepage": "https://github.com/nina-ai-dev/nina-office-worker"
     },
