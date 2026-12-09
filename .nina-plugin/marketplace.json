@@ -144,13 +144,13 @@
     {
       "name": "feeds",
       "kind": "endpoints",
-      "version": "0.1.0",
-      "description": "news and blogs the person follows, from their RSS or Atom feeds: the newest stories, each with its publisher (a WASM module, read-only)",
+      "version": "0.1.1",
+      "description": "news and blogs the person follows, from their RSS or Atom feeds: the newest stories, or just the headlines, each with its publisher (a WASM module; it follows or unfollows a feed only when asked)",
       "source": {
         "source": "github",
         "repo": "nina-ai-dev/nina-feeds-plugin",
         "ref": "main",
-        "sha": "8827d8ad09a2954edb7cddb8c2985098272ee9f0"
+        "sha": "80692b2b478c3afc93a9dfcbf759a95726084814"
       },
       "homepage": "https://github.com/nina-ai-dev/nina-feeds-plugin"
     },
