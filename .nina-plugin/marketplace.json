@@ -105,13 +105,13 @@
     {
       "name": "host",
       "kind": "endpoints",
-      "version": "0.3.1",
+      "version": "0.3.2",
       "description": "this machine: how warm the computer Nina runs on is, against a limit you set (75 °C by default); and whether the owner's paired phone (Nina Pocket) is near it",
       "source": {
         "source": "github",
         "repo": "nina-ai-dev/nina-host-plugin",
         "ref": "main",
-        "sha": "bf69794451a49173023bb40818702f04de780d75"
+        "sha": "dffe18daa8a390413ef6c31f2abab2fd51d9e3ff"
       },
       "homepage": "https://github.com/nina-ai-dev/nina-host-plugin"
     },
