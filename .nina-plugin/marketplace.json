@@ -129,6 +129,19 @@
       "homepage": "https://github.com/nina-ai-dev/nina-search-plugin"
     },
     {
+      "name": "feeds",
+      "kind": "endpoints",
+      "version": "0.1.0",
+      "description": "news and blogs the person follows, from their RSS or Atom feeds: the newest stories, each with its publisher (a WASM module, read-only)",
+      "source": {
+        "source": "github",
+        "repo": "nina-ai-dev/nina-feeds-plugin",
+        "ref": "main",
+        "sha": "8827d8ad09a2954edb7cddb8c2985098272ee9f0"
+      },
+      "homepage": "https://github.com/nina-ai-dev/nina-feeds-plugin"
+    },
+    {
       "name": "office-worker",
       "kind": "knowledge",
       "version": "0.4.0",
