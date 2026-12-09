@@ -12,4 +12,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - run: python3 scripts/check.py . --fetch
+      - uses: actions/checkout@v4   # her ontology and its providers check (nina-narratives ontology/providers.py)
+        with: {repository: nina-ai-dev/nina-narratives, path: .nina-narratives, sparse-checkout: ontology}
+      - run: python3 -c "import yaml" || pip install pyyaml
+      - run: python3 scripts/check.py . --fetch --ontology .nina-narratives/ontology

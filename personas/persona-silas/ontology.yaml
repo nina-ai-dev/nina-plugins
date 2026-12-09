@@ -1,0 +1,4 @@
+# Tied to Nina's ontology (nina-narratives methodology/ONTOLOGY-FIRST.md): who she is to the people here, an
+# agent's look, voice and manner. It has no tools and reads nothing.
+ontology: nina_ontology
+provides: {persona: [agent]}
