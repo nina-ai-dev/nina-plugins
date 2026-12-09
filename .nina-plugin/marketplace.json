@@ -22,26 +22,26 @@
     {
       "name": "home-assistant",
       "description": "the home's devices: lights, ventilation, TV, scenes and a room's comfort, through Home Assistant; it provides the home the Household plugin binds (its own process)",
-      "version": "0.5.1",
+      "version": "0.5.2",
       "kind": "full",
       "source": {
         "source": "github",
         "repo": "nina-ai-dev/nina-ha-plugin",
         "ref": "main",
-        "sha": "026f2e23d2d6490b05f0b8ddee620403163e8e3c"
+        "sha": "482928cec8c06a80596f37f38dbb0b0a102aa7a0"
       },
       "homepage": "https://github.com/nina-ai-dev/nina-ha-plugin"
     },
     {
       "name": "google-services",
       "description": "Google: one search across your Gmail, Drive, Calendar and Chat; Calendar, Tasks and Gmail through Google's own MCP servers; YouTube on her screen and the Photos picker (your own project, personal mode)",
-      "version": "0.8.0",
+      "version": "0.8.1",
       "kind": "full",
       "source": {
         "source": "github",
         "repo": "nina-ai-dev/nina-google-plugin",
         "ref": "main",
-        "sha": "6fb2d2f4c33f024487d3ed8052ebe20edf116464"
+        "sha": "fdd47aa1693062ef09ea5418767ea4f1d9a6eb64"
       },
       "homepage": "https://github.com/nina-ai-dev/nina-google-plugin"
     },
@@ -67,51 +67,51 @@
     {
       "name": "communication",
       "description": "her own chat on your WhatsApp number: messages to and from her, the groups she reads (a linked device)",
-      "version": "0.4.4",
+      "version": "0.4.5",
       "kind": "endpoints",
       "source": {
         "source": "github",
         "repo": "nina-ai-dev/nina-communication-plugin",
         "ref": "main",
-        "sha": "b16c8165bd4b3cf8517ef81284086d381742b1ce"
+        "sha": "a6a45fd2a581c9d8658ce162df9d4bd31a259ac0"
       },
       "homepage": "https://github.com/nina-ai-dev/nina-communication-plugin"
     },
     {
       "name": "tuya",
       "description": "Your Tuya devices: lights, switches and sensors from your Smart Life account",
-      "version": "0.5.4",
+      "version": "0.5.5",
       "kind": "endpoints",
       "source": {
         "source": "github",
         "repo": "nina-ai-dev/nina-tuya-plugin",
         "ref": "main",
-        "sha": "9d30f2970d5e7640a8ac72c63541b50f119628cd"
+        "sha": "0ad35aa6104b78866ab8c1e85653ede2c5c27b76"
       },
       "homepage": "https://github.com/nina-ai-dev/nina-tuya-plugin"
     },
     {
       "name": "prana",
       "kind": "endpoints",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "description": "Your Prana ventilation units: on, off, night and boost on your local Wi-Fi (their own API, no account); each unit in its room, one of her home's providers (its own process)",
       "source": {
         "source": "github",
         "repo": "nina-ai-dev/nina-prana-plugin",
         "ref": "main",
-        "sha": "db15786328ba8eb7f2ad6a4ffcbadc02fea977b2"
+        "sha": "ab8a36165371dea98b5da002cb7d76fc7fc0ab74"
       }
     },
     {
       "name": "host",
       "kind": "endpoints",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "description": "this machine: how warm the computer Nina runs on is, against a limit you set (75 °C by default); and whether the owner's paired phone (Nina Pocket) is near it",
       "source": {
         "source": "github",
         "repo": "nina-ai-dev/nina-host-plugin",
         "ref": "main",
-        "sha": "58c98dcce79bbeb670a2043aa097a13abb446d79"
+        "sha": "bf69794451a49173023bb40818702f04de780d75"
       },
       "homepage": "https://github.com/nina-ai-dev/nina-host-plugin"
     },
