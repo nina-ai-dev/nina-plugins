@@ -116,6 +116,19 @@
       "homepage": "https://github.com/nina-ai-dev/nina-host-plugin"
     },
     {
+      "name": "search",
+      "kind": "endpoints",
+      "version": "0.1.0",
+      "description": "her own web search, with no server and no key: Google's programmable search, its results merged and ranked for her web_search",
+      "source": {
+        "source": "github",
+        "repo": "nina-ai-dev/nina-search-plugin",
+        "ref": "main",
+        "sha": "820e7c4c7708d28bc97ff221b910105626a8c9b0"
+      },
+      "homepage": "https://github.com/nina-ai-dev/nina-search-plugin"
+    },
+    {
       "name": "office-worker",
       "kind": "knowledge",
       "version": "0.3.1",
