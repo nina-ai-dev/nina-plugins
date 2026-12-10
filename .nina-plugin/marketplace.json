@@ -157,15 +157,15 @@
     {
       "name": "kitchen",
       "kind": "full",
-      "version": "0.3.0",
-      "description": "the kitchen: shopping and cooking from the person's own Mealie and Grocy: shopping lists and their items, recipes and the week's meals, what is in stock or running short; and cooking a recipe step by step on her card, by the kitchen's own certified rules (a WASM module; buys nothing; was the provisioning plugin)",
+      "version": "0.3.1",
+      "description": "the kitchen: shopping and cooking from the person's own Mealie and Grocy: shopping lists and their items, recipes and the week's meals, what is in stock or running short (her planner's pantry); and cooking a recipe step by step on her card, by the kitchen's own certified rules (a WASM module; buys nothing; was the provisioning plugin)",
       "source": {
         "source": "github",
         "repo": "nina-ai-dev/nina-kitchen-plugin",
         "ref": "main",
-        "sha": "2b8285771b96873d7d19c5dae689c2bcd9206d04"
+        "sha": "2f9d82bded61f50986b0088ae3d9f82007d175f6"
       },
-      "package_sha256": "811023dd4acb34fbee935d4a4e851bd1c9fec20a0de9ed53ae9b494455737340",
+      "package_sha256": "964fe3b6844d0fbe4fed40eb18662cacd84a5aa8b51bf499af7995c61c1e6e16",
       "homepage": "https://github.com/nina-ai-dev/nina-kitchen-plugin"
     },
     {
