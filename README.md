@@ -49,6 +49,9 @@ A marketplace is any git repository with a `.nina-plugin/marketplace.json`:
   - `{"source": "github", "repo"}` or `{"source": "git", "url"}`, each with an optional `ref`, and a `sha` to pin
     a certified commit;
   - `{"source": "builtin", "app"}`: the plugin ships inside an app.
+- **Its own rules:** a plugin whose `plugin.yaml` brings a rule package (`module: package: {name, dir, image}`) is
+  listed with `package_sha256`, the digest of that package as certified. Nina loads its rules beside hers only when
+  their digest is this pin (the plugin's own word is never taken). `check.py --fetch` computes it at the pinned commit.
 - **A plugin** is a repository with a `plugin.yaml` at its root. See
   [nina-ha-plugin's](https://github.com/nina-ai-dev/nina-ha-plugin/blob/main/plugin.yaml) for the parts it can
   name: domains, interface, world, binding, setup, cards (`web: web/cards.json`).

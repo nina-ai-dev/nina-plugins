@@ -14,7 +14,9 @@ since 2026-12-09 (plugin-unification), and refuses such a plugin at install. Wit
 ontology folder) each plugin must also be tied to her ontology (DIR/providers.py --strict: its ontology.yaml names
 every tool as a read or a deed on a class, its readings and the skills it provides): Nina hides a tool its adapter
 does not name (nina-narratives methodology/ONTOLOGY-FIRST.md). A builtin's data part is reported, not failed, until
-the app honours its adapter."""
+the app honours its adapter. A plugin that brings rules of its own (module: package:) is listed with their pin,
+package_sha256 (what a person trusts when installing: Nina loads its rules only when their digest is that), and with
+--fetch the pinned commit's package must have that digest (nina-live's ontolink.Digest)."""
 import json
 import os
 import re
@@ -84,6 +86,57 @@ def tied(name, path, must=True):
         print("open %-20s not tied to her ontology (reported): %s" % (name, detail))
 
 
+SHA256 = re.compile(r"^[0-9a-f]{64}$")
+
+
+def package_of(path):
+    """Its plugin.yaml's module.package ({name, dir, image}), or None."""
+    try:
+        import yaml
+        man = yaml.safe_load(open(os.path.join(path, "plugin.yaml"))) or {}
+    except (OSError, ImportError):
+        return None
+    pkg = (man.get("module") or {}).get("package")
+    return pkg if isinstance(pkg, dict) else None
+
+
+def digest(path, pkg):
+    """The package's digest as Nina computes it: the image's four files, then bridge.yaml and intent.yaml, each
+    "part/name length\n" and its bytes (nina-live's ontolink.Digest)."""
+    import hashlib
+    h, name = hashlib.sha256(), pkg.get("name", "")
+    parts = [("image", pkg.get("image", ""), f) for f in
+             ("image.json", "tools.json", "members/%s/ground.wire" % name, "members/%s/sidecar.json" % name)]
+    parts += [("dir", pkg.get("dir", ""), f) for f in ("bridge.yaml", "intent.yaml")]
+    for part, base, f in parts:
+        full = os.path.normpath(os.path.join(path, base, f))
+        if not full.startswith(os.path.abspath(path) + os.sep):
+            return "(its package leaves its install)"
+        try:
+            b = open(full, "rb").read()
+        except OSError as e:
+            return "(%s)" % e
+        h.update(("%s/%s %d\n" % (part, f, len(b))).encode())
+        h.update(b)
+    return h.hexdigest()
+
+
+def pinned(name, entry, path):
+    """Its rules' pin is the listing's, and (fetched) the package's digest."""
+    pin = entry.get("package_sha256")
+    if pin is not None and not SHA256.match(pin):
+        fail("%s: package_sha256 %r (64 lowercase hex digits)" % (name, pin))
+    if path is None:
+        return
+    pkg = package_of(path)
+    if pkg and not pin:
+        fail("%s: it brings rules of its own (module: package:) and the listing pins none (package_sha256)" % name)
+    if pin and not pkg:
+        fail("%s: package_sha256 listed, and its plugin.yaml brings no package" % name)
+    if pin and digest(path, pkg) != pin:
+        fail("%s: its package's digest is %s, the listing pins %s" % (name, digest(path, pkg), pin))
+
+
 # a card's way around her rules: Home Assistant's frontend API, its REST services, its websocket
 FORBIDDEN = re.compile(r"\b(callService|callWS|callApi|sendMessagePromise|subscribeMessage)\s*\(|/api/services/|hass\.connection")
 
@@ -137,6 +190,7 @@ def main():
             cards_ok(n, p)
             runs(n, p)
             tied(n, p)
+            pinned(n, e, p)
         elif kind in ("github", "git"):
             url = s.get("url") or ("https://github.com/%s.git" % s.get("repo", ""))
             if kind == "github" and not re.match(r"^[\w.-]+/[\w.-]+$", s.get("repo", "")):
@@ -154,6 +208,9 @@ def main():
                     cards_ok(n, d)
                     runs(n, d)
                     tied(n, d)
+                    pinned(n, e, d)
+            else:
+                pinned(n, e, None)
         elif kind == "builtin":
             if not s.get("app"):
                 fail("%s: a builtin names its app" % n)
