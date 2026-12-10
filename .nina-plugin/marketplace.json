@@ -55,14 +55,14 @@
         "repo": "nina-ai-dev/nina-pocket",
         "path": "plugin",
         "ref": "main",
-        "sha": "c9015ef94c19d9dff81d0e5a7a04dd15d3cea7b6"
+        "sha": "1d1b8657c971459235555b96d9f07181ab3dca0a"
       },
       "homepage": "https://github.com/nina-ai-dev/nina-pocket",
       "needs": [
         "android",
         "android-actions/1"
       ],
-      "version": "0.2.0"
+      "version": "0.2.2"
     },
     {
       "name": "communication",
