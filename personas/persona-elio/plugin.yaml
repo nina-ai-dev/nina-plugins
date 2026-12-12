@@ -2,4 +2,5 @@ name: persona-elio
 title: Elio
 version: 0.1.0
 kind: persona
+category: persons
 provides: {persona: elio}

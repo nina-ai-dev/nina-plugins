@@ -2,4 +2,5 @@ name: persona-teodor
 title: Teodor
 version: 0.1.0
 kind: persona
+category: persons
 provides: {persona: teodor}

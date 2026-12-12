@@ -9,6 +9,7 @@
     {
       "name": "household",
       "kind": "knowledge",
+      "category": "skills/home",
       "version": "0.1.0",
       "description": "Nina on house premises: the household's charter, its map and home interface, its people and day",
       "source": {
@@ -24,6 +25,7 @@
       "description": "the home's devices: lights, ventilation, TV, scenes and a room's comfort, through Home Assistant; it provides the home the Household plugin binds (its own process)",
       "version": "0.5.2",
       "kind": "full",
+      "category": "management/devices",
       "source": {
         "source": "github",
         "repo": "nina-ai-dev/nina-ha-plugin",
@@ -37,6 +39,7 @@
       "description": "Google: one search across your Gmail, Drive, Calendar and Chat; Calendar (your calendars, events and free time), Tasks, Gmail and your Drive documents (found, read, written, changed, shared, removed and archived) through Google's own MCP servers; YouTube on her screen and the Photos picker (your own project, personal mode)",
       "version": "0.12.0",
       "kind": "full",
+      "category": "services/google",
       "source": {
         "source": "github",
         "repo": "nina-ai-dev/nina-google-plugin",
@@ -49,6 +52,7 @@
       "name": "nina-android",
       "description": "the tablet's and the phone's own tools, opening things only (a page, a map, a dialer, an app), and the device's media player as the music domain's backend",
       "kind": "endpoints",
+      "category": "management/machines",
       "source": {
         "source": "builtin",
         "app": "nina-pocket",
@@ -69,6 +73,7 @@
       "description": "her own chat on your WhatsApp number: messages to and from her, the groups she reads (a linked device)",
       "version": "0.4.5",
       "kind": "endpoints",
+      "category": "services/messaging",
       "source": {
         "source": "github",
         "repo": "nina-ai-dev/nina-communication-plugin",
@@ -82,6 +87,7 @@
       "description": "Your Tuya devices: lights, switches and sensors from your Smart Life account",
       "version": "0.5.5",
       "kind": "endpoints",
+      "category": "management/devices",
       "source": {
         "source": "github",
         "repo": "nina-ai-dev/nina-tuya-plugin",
@@ -93,6 +99,7 @@
     {
       "name": "prana",
       "kind": "endpoints",
+      "category": "management/devices",
       "version": "0.3.1",
       "description": "Your Prana ventilation units: on, off, night and boost on your local Wi-Fi (their own API, no account); each unit in its room, one of her home's providers (its own process)",
       "source": {
@@ -105,6 +112,7 @@
     {
       "name": "host",
       "kind": "endpoints",
+      "category": "management/machines",
       "version": "0.3.2",
       "description": "this machine: how warm the computer Nina runs on is, against a limit you set (75 °C by default); and whether the owner's paired phone (Nina Pocket) is near it",
       "source": {
@@ -118,6 +126,7 @@
     {
       "name": "search",
       "kind": "endpoints",
+      "category": "services/information",
       "version": "0.1.0",
       "description": "her own web search, with no server and no key: Google's programmable search, its results merged and ranked for her web_search",
       "source": {
@@ -131,6 +140,7 @@
     {
       "name": "travel",
       "kind": "endpoints",
+      "category": "services/information",
       "version": "0.2.0",
       "description": "public transport from Transitous: stops, journeys with their legs, changes and delays, and the next departures; a journey she holds is read again and its disruption said, as its source's (a WASM module, read-only)",
       "source": {
@@ -144,6 +154,7 @@
     {
       "name": "feeds",
       "kind": "endpoints",
+      "category": "services/information",
       "version": "0.1.1",
       "description": "news and blogs the person follows, from their RSS or Atom feeds: the newest stories, or just the headlines, each with its publisher (a WASM module; it follows or unfollows a feed only when asked)",
       "source": {
@@ -157,6 +168,7 @@
     {
       "name": "kitchen",
       "kind": "full",
+      "category": "skills/home",
       "version": "0.3.2",
       "description": "the kitchen: shopping and cooking from the person's own Mealie and Grocy: shopping lists and their items, recipes and the week's meals, what is in stock or running short (her planner's pantry); and cooking a recipe step by step on her card, by the kitchen's own certified rules (a WASM module; buys nothing; was the provisioning plugin)",
       "source": {
@@ -171,6 +183,7 @@
     {
       "name": "office-worker",
       "kind": "knowledge",
+      "category": "skills/office",
       "version": "0.4.2",
       "description": "Studio communication assistant and community organizer",
       "source": {
@@ -184,6 +197,7 @@
     {
       "name": "persona-elio",
       "kind": "persona",
+      "category": "persons",
       "version": "0.1.0",
       "description": "Elio: stands in for Nina a while — one head, her own voice (Enceladus), temperament and wake word. Elio · MODEL 07 · #slopcore · AI-generated",
       "source": {
@@ -194,6 +208,7 @@
     {
       "name": "persona-juliette",
       "kind": "persona",
+      "category": "persons",
       "version": "0.1.0",
       "description": "Juliette: stands in for Nina a while — one head, her own voice (Laomedeia), temperament and wake word. Juliette · MODEL 03 · #slopcore · AI-generated",
       "source": {
@@ -204,6 +219,7 @@
     {
       "name": "persona-silas",
       "kind": "persona",
+      "category": "persons",
       "version": "0.1.0",
       "description": "Silas: stands in for Nina a while — one head, her own voice (Algenib), temperament and wake word. Silas · MODEL 02 · #slopcore · AI-generated",
       "source": {
@@ -214,6 +230,7 @@
     {
       "name": "persona-solenne",
       "kind": "persona",
+      "category": "persons",
       "version": "0.1.0",
       "description": "Solenne: stands in for Nina a while — one head, her own voice (Achernar), temperament and wake word. Solenne · solenne.gallery · CC0 · AI-generated",
       "source": {
@@ -224,6 +241,7 @@
     {
       "name": "persona-teodor",
       "kind": "persona",
+      "category": "persons",
       "version": "0.1.0",
       "description": "Teodor: stands in for Nina a while — one head, her own voice (Achird), temperament and wake word. Teodor · MODEL 10 · #slopcore · AI-generated",
       "source": {

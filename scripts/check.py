@@ -4,7 +4,7 @@
   python3 scripts/check.py [MARKETPLACE_DIR] [--fetch]
 
 The listing: .nina-plugin/marketplace.json, its name and each plugin's a lowercase name (letters, digits, -), once
-each; each source one Nina knows (a ./path inside the repository, github, git, builtin). With --fetch, each github
+each; each with its category (its place in her settings' tree), each source one Nina knows (a ./path inside the repository, github, git, builtin). With --fetch, each github
 or git source is fetched at its ref (and its pinned sha) and its plugin.yaml must carry the listed name, as
 nina-plugin install requires; and its web/ cards must talk to Nina only through her panel (/api/do, /api/state,
 /api/events): no Home Assistant service call (callService, callWS, callApi, /api/services), since a card in Home
@@ -25,6 +25,21 @@ import sys
 import tempfile
 
 NAME = re.compile(r"^[a-z0-9-]{1,64}$")
+# its place in the tree her settings draw: branch or branch/group (nina-live market/category.go)
+CATEGORY = re.compile(r"^(persons|skills|services|management)(/[a-z0-9-]{1,64})?$")
+
+
+def category(name, entry, path=None):
+    """The listing says a category, one of her branches; a plugin.yaml that says one says the same."""
+    c = entry.get("category", "")
+    if not CATEGORY.match(c):
+        fail("%s: category %r (persons, skills, services or management, with one /group at most)" % (name, c))
+    if path is None:
+        return
+    for line in open(os.path.join(path, "plugin.yaml")):
+        m = re.match(r"^category:\s*['\"]?([^'\"#\s]+)", line)
+        if m and m.group(1) != c:
+            fail("%s: listed under %s, its plugin.yaml says %s" % (name, c, m.group(1)))
 
 
 def fail(msg):
@@ -177,6 +192,7 @@ def main():
         if not NAME.match(n) or n in seen:
             fail("plugin name %r (lowercase letters, digits, -; once each)" % n)
         seen.add(n)
+        category(n, e)
         s = e.get("source")
         if isinstance(s, str):
             s = {"source": "path", "path": s}
@@ -187,6 +203,7 @@ def main():
                 fail("%s: its path leaves the marketplace" % n)
             if plugin_name(p) != n:
                 fail("%s: %s's plugin.yaml names %s" % (n, s["path"], plugin_name(p)))
+            category(n, e, p)
             cards_ok(n, p)
             runs(n, p)
             tied(n, p)
@@ -205,6 +222,7 @@ def main():
                         subprocess.run(["git", "-C", d, "checkout", "-q", s["sha"]], check=True)
                     if plugin_name(d) != n:
                         fail("%s: %s's plugin.yaml names %s" % (n, url, plugin_name(d)))
+                    category(n, e, d)
                     cards_ok(n, d)
                     runs(n, d)
                     tied(n, d)
@@ -223,11 +241,12 @@ def main():
                     sub = os.path.normpath(os.path.join(d, s.get("path", "")))
                     if plugin_name(sub) != n:
                         fail("%s: its data part's plugin.yaml names %s" % (n, plugin_name(sub)))
+                    category(n, e, sub)
                     cards_ok(n, sub)
                     tied(n, sub, must=False)
         else:
             fail("%s: source %r (./path, github, git, builtin)" % (n, kind))
-        print("ok  %-20s %-9s %s" % (n, e.get("kind", ""), kind))
+        print("ok  %-20s %-9s %-22s %s" % (n, e.get("kind", ""), e["category"], kind))
     print("%s: %d plugins" % (m["name"], len(seen)))
 
 

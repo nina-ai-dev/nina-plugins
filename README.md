@@ -11,6 +11,20 @@ from. Each source is pinned to a commit, the version its owner certified (nina-l
 | `google-services` | full | her agenda on the person's calendar and tasks, photos, YouTube | [nina-google-plugin](https://github.com/nina-ai-dev/nina-google-plugin) |
 | `nina-android` | endpoints | the tablet's and phone's tools, media player, alarms | built into [nina-pocket](https://github.com/ibnHatab/nina-pocket) |
 
+## Categories
+
+Her settings list the plugins as a tree. Each plugin's `category`, here and in its `plugin.yaml`, is its place in it:
+`branch` or `branch/group`. The branches are fixed; the group is free (lowercase letters, digits and `-`).
+
+| Branch | What is there | Today |
+|---|---|---|
+| `persons` | who stands in for her | `persona-elio`, `persona-juliette`, `persona-silas`, `persona-solenne`, `persona-teodor` |
+| `skills` | what she knows to do, by the place | `skills/home`: `household`, `kitchen`; `skills/office`: `office-worker` |
+| `services` | what she reaches outside | `services/google`: `google-services`; `services/messaging`: `communication`; `services/information`: `search`, `travel`, `feeds` |
+| `management` | what she runs | `management/devices`: `home-assistant`, `tuya`, `prana`; `management/machines`: `host`, `nina-android` |
+
+A plugin of another marketplace with no category, or an unknown branch, is listed under Other.
+
 ## Installing
 
 On a Nina machine, with nina-live's `nina-plugin` (it knows this marketplace already):
@@ -36,7 +50,7 @@ A marketplace is any git repository with a `.nina-plugin/marketplace.json`:
 ```json
 {"name": "their-plugins", "owner": {"name": "A developer", "url": "https://example.org"},
  "plugins": [
-   {"name": "weather", "kind": "endpoints", "version": "0.2.0", "description": "the forecast",
+   {"name": "weather", "kind": "endpoints", "category": "services/information", "version": "0.2.0", "description": "the forecast",
     "source": {"source": "github", "repo": "someone/nina-weather", "ref": "main", "sha": "<40-hex commit>"}},
    {"name": "chess", "kind": "knowledge", "source": "./plugins/chess"},
    {"name": "pager", "source": {"source": "git", "url": "https://git.example.org/pager.git", "ref": "v1"}}]}
