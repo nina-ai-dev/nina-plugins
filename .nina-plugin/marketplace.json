@@ -45,15 +45,15 @@
     },
     {
       "name": "google-services",
-      "description": "Google: one search across your Gmail, Drive, Calendar and Chat; Calendar (your calendars, events and free time), Tasks, Gmail and your Drive documents (found, read, written, changed, shared, removed and archived) through Google's own MCP servers; YouTube on her screen and the Photos picker (your own project, personal mode)",
-      "version": "0.12.0",
+      "description": "Google: one search across your Gmail, Drive, Calendar and Chat; Calendar (your calendars, events and free time), Tasks, Gmail and your Drive documents (found, read, written, changed, shared to read or comment, and removed) through Google's own MCP servers; YouTube on her screen and the Photos picker (your own project, personal mode)",
+      "version": "0.13.0",
       "kind": "full",
       "category": "services/google",
       "source": {
         "source": "github",
         "repo": "nina-ai-dev/nina-google-plugin",
         "ref": "main",
-        "sha": "ca924f843214be33ee81bbe15823ad4194b31bd4"
+        "sha": "aa6642a1037d94d6190d99c7e6480b5095037922"
       },
       "homepage": "https://github.com/nina-ai-dev/nina-google-plugin"
     },
