@@ -130,7 +130,10 @@
         "ref": "main",
         "sha": "dffe18daa8a390413ef6c31f2abab2fd51d9e3ff"
       },
-      "homepage": "https://github.com/nina-ai-dev/nina-host-plugin"
+      "homepage": "https://github.com/nina-ai-dev/nina-host-plugin",
+      "needs": [
+        "machine"
+      ]
     },
     {
       "name": "search",
