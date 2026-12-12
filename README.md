@@ -13,8 +13,9 @@ from. Each source is pinned to a commit, the version its owner certified (nina-l
 
 ## Categories
 
-Her settings list the plugins as a tree. Each plugin's `category`, here and in its `plugin.yaml`, is its place in it:
-`branch` or `branch/group`. The branches are fixed; the group is free (lowercase letters, digits and `-`).
+Her settings list the plugins as a tree. Each plugin says its place in it, its `plugin.yaml`'s
+`category`: `branch` or `branch/group`. Nina reads it from the plugin she loaded; the copy in this listing only places a
+plugin not installed yet, and `check.py` refuses a copy that differs. The branches are fixed; the group is free (lowercase letters, digits and `-`).
 
 | Branch | What is there | Today |
 |---|---|---|
