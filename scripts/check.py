@@ -25,15 +25,29 @@ import sys
 import tempfile
 
 NAME = re.compile(r"^[a-z0-9-]{1,64}$")
-# its place in the tree her settings draw: branch or branch/group (nina-live market/category.go)
-CATEGORY = re.compile(r"^(persons|skills|services|management)(/[a-z0-9-]{1,64})?$")
 
 
-def category(name, entry, path=None):
-    """The listing says a category, one of her branches; a plugin.yaml that says one says the same."""
+def categories(m):
+    """The listing's enumeration: every category a plugin of it may say (branch, or branch/group)."""
+    out = set()
+    for b in m.get("categories", []):
+        names = [b.get("name", "")] + [g.get("name", "") for g in b.get("groups", [])]
+        for x in [b] + b.get("groups", []):
+            if not NAME.match(x.get("name", "")) or not x.get("title"):
+                fail("categories: %r (a lowercase name and a title)" % x)
+        new = [names[0]] + ["%s/%s" % (names[0], g) for g in names[1:]]
+        if len(set(new)) != len(new) or out & set(new):
+            fail("categories: %s listed twice" % names[0])
+        out |= set(new)
+    return out
+
+
+def category(name, entry, known, path=None):
+    """The plugin's tag is its plugin.yaml's; the listing's copy (it places a plugin not installed yet) is one of the
+    enumeration, and the same as the tag."""
     c = entry.get("category", "")
-    if not CATEGORY.match(c):
-        fail("%s: category %r (persons, skills, services or management, with one /group at most)" % (name, c))
+    if c not in known:
+        fail("%s: category %r is not in this listing's categories (%s)" % (name, c, ", ".join(sorted(known))))
     if path is None:
         return
     for line in open(os.path.join(path, "plugin.yaml")):
@@ -186,13 +200,13 @@ def main():
         fail("the marketplace's name %r" % m.get("name"))
     if not m.get("owner", {}).get("name"):
         fail("no owner name")
-    seen = set()
+    seen, known = set(), categories(m)
     for e in m.get("plugins", []):
         n = e.get("name", "")
         if not NAME.match(n) or n in seen:
             fail("plugin name %r (lowercase letters, digits, -; once each)" % n)
         seen.add(n)
-        category(n, e)
+        category(n, e, known)
         s = e.get("source")
         if isinstance(s, str):
             s = {"source": "path", "path": s}
@@ -203,7 +217,7 @@ def main():
                 fail("%s: its path leaves the marketplace" % n)
             if plugin_name(p) != n:
                 fail("%s: %s's plugin.yaml names %s" % (n, s["path"], plugin_name(p)))
-            category(n, e, p)
+            category(n, e, known, p)
             cards_ok(n, p)
             runs(n, p)
             tied(n, p)
@@ -222,7 +236,7 @@ def main():
                         subprocess.run(["git", "-C", d, "checkout", "-q", s["sha"]], check=True)
                     if plugin_name(d) != n:
                         fail("%s: %s's plugin.yaml names %s" % (n, url, plugin_name(d)))
-                    category(n, e, d)
+                    category(n, e, known, d)
                     cards_ok(n, d)
                     runs(n, d)
                     tied(n, d)
@@ -241,7 +255,7 @@ def main():
                     sub = os.path.normpath(os.path.join(d, s.get("path", "")))
                     if plugin_name(sub) != n:
                         fail("%s: its data part's plugin.yaml names %s" % (n, plugin_name(sub)))
-                    category(n, e, sub)
+                    category(n, e, known, sub)
                     cards_ok(n, sub)
                     tied(n, sub, must=False)
         else:

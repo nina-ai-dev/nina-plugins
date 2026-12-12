@@ -5,6 +5,15 @@
     "url": "https://github.com/nina-ai-dev"
   },
   "description": "Nina's official plugins: certified by their owners in Nina's composition (nina-live docs/design/plugins.md)",
+  "categories": [
+    {"name": "persons", "title": "Persons", "description": "who stands in for her"},
+    {"name": "skills", "title": "Skills", "description": "what she knows to do",
+     "groups": [{"name": "home", "title": "Home"}, {"name": "office", "title": "Office"}]},
+    {"name": "services", "title": "Services", "description": "what she reaches outside",
+     "groups": [{"name": "google", "title": "Google"}, {"name": "messaging", "title": "Messaging"}, {"name": "information", "title": "Information"}]},
+    {"name": "management", "title": "Management", "description": "the devices and machines she runs",
+     "groups": [{"name": "devices", "title": "Devices"}, {"name": "machines", "title": "Machines"}]}
+  ],
   "plugins": [
     {
       "name": "household",

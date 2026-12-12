@@ -13,9 +13,13 @@ from. Each source is pinned to a commit, the version its owner certified (nina-l
 
 ## Categories
 
-Her settings list the plugins as a tree. Each plugin says its place in it, its `plugin.yaml`'s
-`category`: `branch` or `branch/group`. Nina reads it from the plugin she loaded; the copy in this listing only places a
-plugin not installed yet, and `check.py` refuses a copy that differs. The branches are fixed; the group is free (lowercase letters, digits and `-`).
+Her settings list the plugins as a tree. Two things make it:
+
+- **The categories there are** are this marketplace's: `categories` in `marketplace.json`, the branches in their order,
+  each with its title, its line and its groups. A new branch or group is added there, and nowhere in Nina.
+- **A plugin's tag** is its own: `category` in its `plugin.yaml`, `branch` or `branch/group`. Nina reads it from the
+  plugin she loaded. The copy in a plugin's entry here only places one not installed yet; `check.py` refuses a copy
+  that differs from the plugin's, or a category that is not listed.
 
 | Branch | What is there | Today |
 |---|---|---|
@@ -24,7 +28,8 @@ plugin not installed yet, and `check.py` refuses a copy that differs. The branch
 | `services` | what she reaches outside | `services/google`: `google-services`; `services/messaging`: `communication`; `services/information`: `search`, `travel`, `feeds` |
 | `management` | what she runs | `management/devices`: `home-assistant`, `tuya`, `prana`; `management/machines`: `host`, `nina-android` |
 
-A plugin of another marketplace with no category, or an unknown branch, is listed under Other.
+Another marketplace may list `categories` of its own: new branches come after the official ones. A plugin with no tag, or
+one whose branch no marketplace lists, is under Other.
 
 ## Installing
 
