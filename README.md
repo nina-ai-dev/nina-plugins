@@ -24,8 +24,8 @@ Her settings list the plugins as a tree. Two things make it:
 | Branch | What is there | Today |
 |---|---|---|
 | `persons` | who stands in for her | `persona-elio`, `persona-juliette`, `persona-silas`, `persona-solenne`, `persona-teodor` |
-| `skills` | what she knows to do, by the place | `skills/home`: `household`, `kitchen`; `skills/office`: `office-worker` |
-| `services` | what she reaches outside | `services/google`: `google-services`; `services/messaging`: `communication`; `services/information`: `search`, `travel`, `feeds` |
+| `skills` | what she knows to do, by the place | `travel` (no place of its own); `skills/home`: `household`, `kitchen`; `skills/office`: `office-worker` |
+| `services` | what she reaches outside | `services/google`: `google-services`; `services/messaging`: `communication`; `services/information`: `search`, `feeds` |
 | `management` | what she runs | `management/devices`: `home-assistant`, `tuya`, `prana`; `management/machines`: `host`, `nina-android` |
 
 Another marketplace may list `categories` of its own: new branches come after the official ones. A plugin with no tag, or

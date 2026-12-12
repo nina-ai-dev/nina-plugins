@@ -149,7 +149,7 @@
     {
       "name": "travel",
       "kind": "endpoints",
-      "category": "services/information",
+      "category": "skills",
       "version": "0.2.0",
       "description": "public transport from Transitous: stops, journeys with their legs, changes and delays, and the next departures; a journey she holds is read again and its disruption said, as its source's (a WASM module, read-only)",
       "source": {
