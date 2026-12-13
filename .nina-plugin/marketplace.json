@@ -153,13 +153,13 @@
       "name": "travel",
       "kind": "endpoints",
       "category": "skills",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "description": "public transport from Transitous: stops, journeys with their legs, changes and delays, and the next departures; a journey she holds is read again and its disruption said, as its source's (a WASM module, read-only)",
       "source": {
         "source": "github",
         "repo": "nina-ai-dev/nina-travel-plugin",
         "ref": "main",
-        "sha": "f61d7a5febb7639ce9a77a9868f2f857b22bf584"
+        "sha": "00b65843173990d0f381e3cc22f7638b96b764b0"
       },
       "homepage": "https://github.com/nina-ai-dev/nina-travel-plugin"
     },
@@ -167,13 +167,13 @@
       "name": "feeds",
       "kind": "endpoints",
       "category": "services/information",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "description": "news and blogs the person follows, from their RSS or Atom feeds: the newest stories, or just the headlines, each with its publisher (a WASM module; it follows or unfollows a feed only when asked)",
       "source": {
         "source": "github",
         "repo": "nina-ai-dev/nina-feeds-plugin",
         "ref": "main",
-        "sha": "271ddbd02bcdba42fa4695a205fa1b78fab7f052"
+        "sha": "2ebe3af8130d8d8f01be6ce06f9def0338cae80a"
       },
       "homepage": "https://github.com/nina-ai-dev/nina-feeds-plugin"
     },
