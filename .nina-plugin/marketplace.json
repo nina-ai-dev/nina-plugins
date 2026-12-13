@@ -32,14 +32,14 @@
     {
       "name": "home-assistant",
       "description": "the home's devices: lights, ventilation, TV, scenes and a room's comfort, through Home Assistant; it provides the home the Household plugin binds (its own process)",
-      "version": "0.5.2",
+      "version": "0.5.6",
       "kind": "full",
       "category": "management/devices",
       "source": {
         "source": "github",
         "repo": "nina-ai-dev/nina-ha-plugin",
         "ref": "main",
-        "sha": "482928cec8c06a80596f37f38dbb0b0a102aa7a0"
+        "sha": "b36e638b23971be3709c9ae72ef21122167ec2fd"
       },
       "homepage": "https://github.com/nina-ai-dev/nina-ha-plugin"
     },
