@@ -19,13 +19,13 @@
       "name": "household",
       "kind": "knowledge",
       "category": "skills/home",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "Nina on house premises: the household's charter, its map and home interface, its people and day",
       "source": {
         "source": "github",
         "repo": "nina-ai-dev/nina-household-plugin",
         "ref": "main",
-        "sha": "c36c34e45e165715494929882ca5aae3f2cbeaf9"
+        "sha": "6440136e5c7c4aa8fa8356219d305f1032091213"
       },
       "homepage": "https://github.com/nina-ai-dev/nina-household-plugin"
     },
@@ -68,7 +68,7 @@
         "repo": "nina-ai-dev/nina-pocket",
         "path": "plugin",
         "ref": "main",
-        "sha": "1d1b8657c971459235555b96d9f07181ab3dca0a"
+        "sha": "27ab035f05838ebe2dc206dcc012de39cf274799"
       },
       "homepage": "https://github.com/nina-ai-dev/nina-pocket",
       "needs": [
@@ -109,26 +109,26 @@
       "name": "prana",
       "kind": "endpoints",
       "category": "management/devices",
-      "version": "0.3.1",
+      "version": "0.3.4",
       "description": "Your Prana ventilation units: on, off, night and boost on your local Wi-Fi (their own API, no account); each unit in its room, one of her home's providers (its own process)",
       "source": {
         "source": "github",
         "repo": "nina-ai-dev/nina-prana-plugin",
         "ref": "main",
-        "sha": "ab8a36165371dea98b5da002cb7d76fc7fc0ab74"
+        "sha": "9675cd1d8440e39786699b6ffff250e66909645c"
       }
     },
     {
       "name": "host",
       "kind": "endpoints",
       "category": "management/machines",
-      "version": "0.3.2",
+      "version": "0.3.3",
       "description": "this machine: how warm the computer Nina runs on is, against a limit you set (75 °C by default); and whether the owner's paired phone (Nina Pocket) is near it",
       "source": {
         "source": "github",
         "repo": "nina-ai-dev/nina-host-plugin",
         "ref": "main",
-        "sha": "dffe18daa8a390413ef6c31f2abab2fd51d9e3ff"
+        "sha": "e831d7c909825f5ddd4c9179ad4581909e60f485"
       },
       "homepage": "https://github.com/nina-ai-dev/nina-host-plugin",
       "needs": [
@@ -139,13 +139,13 @@
       "name": "search",
       "kind": "endpoints",
       "category": "services/information",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "her own web search, with no server and no key: Google's programmable search, its results merged and ranked for her web_search",
       "source": {
         "source": "github",
         "repo": "nina-ai-dev/nina-search-plugin",
         "ref": "main",
-        "sha": "820e7c4c7708d28bc97ff221b910105626a8c9b0"
+        "sha": "421242dfac632512bb8b8454e7006c9d1665a4c2"
       },
       "homepage": "https://github.com/nina-ai-dev/nina-search-plugin"
     },
@@ -181,13 +181,13 @@
       "name": "kitchen",
       "kind": "full",
       "category": "skills/home",
-      "version": "0.3.2",
+      "version": "0.3.3",
       "description": "the kitchen: shopping and cooking from the person's own Mealie and Grocy: shopping lists and their items, recipes and the week's meals, what is in stock or running short (her planner's pantry); and cooking a recipe step by step on her card, by the kitchen's own certified rules (a WASM module; buys nothing; was the provisioning plugin)",
       "source": {
         "source": "github",
         "repo": "nina-ai-dev/nina-kitchen-plugin",
         "ref": "main",
-        "sha": "6bcc28e8bca29825760d0588bedb5b8526e299f7"
+        "sha": "ae922f5affa8c7b8336b1625da9398cf38c9535f"
       },
       "package_sha256": "964fe3b6844d0fbe4fed40eb18662cacd84a5aa8b51bf499af7995c61c1e6e16",
       "homepage": "https://github.com/nina-ai-dev/nina-kitchen-plugin"
@@ -196,13 +196,13 @@
       "name": "office-worker",
       "kind": "knowledge",
       "category": "skills/office",
-      "version": "0.4.6",
+      "version": "0.4.7",
       "description": "Studio communication assistant and community organizer",
       "source": {
         "source": "github",
         "repo": "nina-ai-dev/nina-office-worker",
         "ref": "main",
-        "sha": "51d62245b75b0977eaeb07995e7d021f3111e00b"
+        "sha": "cb670c6683316ebacd5d95e0b89f0348682e552e"
       },
       "homepage": "https://github.com/nina-ai-dev/nina-office-worker"
     },
