@@ -19,13 +19,13 @@
       "name": "household",
       "kind": "knowledge",
       "category": "skills/home",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "description": "Nina on house premises: the household's charter, its map and home interface, its people and day",
       "source": {
         "source": "github",
         "repo": "nina-ai-dev/nina-household-plugin",
         "ref": "main",
-        "sha": "581a3cbf3e62edf69ad9a1232090821a794f8e4c"
+        "sha": "8e72423439813aac913f5e155dcd6d35e20e83c0"
       },
       "homepage": "https://github.com/nina-ai-dev/nina-household-plugin"
     },
