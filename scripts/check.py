@@ -130,13 +130,18 @@ def package_of(path):
 
 
 def digest(path, pkg):
-    """The package's digest as Nina computes it: the image's four files, then bridge.yaml and intent.yaml, each
-    "part/name length\n" and its bytes (nina-live's ontolink.Digest)."""
+    """The package's digest as Nina computes it: the image's four files, then what it says of itself, each
+    "part/name length\n" and its bytes (metis-runtime's ontolink.Digest): port.rows, intent.yaml and its host.yaml when
+    it has one. A package released before ports (2026-12-15) has a bridge.yaml in their place; a Nina from then on
+    refuses it."""
     import hashlib
     h, name = hashlib.sha256(), pkg.get("name", "")
-    parts = [("image", pkg.get("image", ""), f) for f in
-             ("image.json", "tools.json", "members/%s/ground.wire" % name, "members/%s/sidecar.json" % name)]
-    parts += [("dir", pkg.get("dir", ""), f) for f in ("bridge.yaml", "intent.yaml")]
+    has = lambda base, f: os.path.exists(os.path.join(path, pkg.get(base, ""), f))
+    wire = "members/%s/%s.wire" % (name, "rules" if has("image", "members/%s/rules.wire" % name) else "ground")
+    parts = [("image", pkg.get("image", ""), f) for f in ("image.json", "tools.json", wire, "members/%s/sidecar.json" % name)]
+    parts += [("dir", pkg.get("dir", ""), f) for f in
+              (["port.rows", "intent.yaml"] + ["host.yaml"] * has("dir", "host.yaml") if has("dir", "port.rows")
+               else ["bridge.yaml", "intent.yaml"])]
     for part, base, f in parts:
         full = os.path.normpath(os.path.join(path, base, f))
         if not full.startswith(os.path.abspath(path) + os.sep):
