@@ -19,41 +19,41 @@
       "name": "household",
       "kind": "knowledge",
       "category": "skills/home",
-      "version": "0.1.3",
-      "description": "Nina on house premises: the household's charter, its map and home interface, its people and day",
+      "version": "0.2.0",
+      "description": "Nina on house premises: the household's charter, its map and home interface, its people and day; needs Nina 0.7.0",
       "source": {
         "source": "github",
         "repo": "nina-ai-dev/nina-household-plugin",
         "ref": "main",
-        "sha": "8e72423439813aac913f5e155dcd6d35e20e83c0"
+        "sha": "9c2f1f8301bab197bf53569b84c4642a6a5cb0bc"
       },
       "homepage": "https://github.com/nina-ai-dev/nina-household-plugin"
     },
     {
       "name": "home-assistant",
-      "description": "the home's devices: lights, ventilation, TV, scenes and a room's comfort, through Home Assistant; it provides the home the Household plugin binds (its own process)",
-      "version": "0.5.6",
+      "description": "the home's devices: lights, ventilation, TV, scenes and a room's comfort, through Home Assistant; it provides the home the Household plugin binds (its own process); needs Nina 0.7.0",
+      "version": "0.6.0",
       "kind": "full",
       "category": "management/devices",
       "source": {
         "source": "github",
         "repo": "nina-ai-dev/nina-ha-plugin",
         "ref": "main",
-        "sha": "b36e638b23971be3709c9ae72ef21122167ec2fd"
+        "sha": "2aeb2285136a54ede23d6e96899cb1a6cc88f304"
       },
       "homepage": "https://github.com/nina-ai-dev/nina-ha-plugin"
     },
     {
       "name": "google-services",
-      "description": "Google: one search across your Gmail, Drive, Calendar and Chat; Calendar (your calendars, events and free time), Tasks, Gmail and your Drive documents (found, read, written, changed, shared to read or comment, and removed) through Google's own MCP servers; YouTube on her screen and the Photos picker (your own project, personal mode)",
-      "version": "0.18.6",
+      "description": "Google: one search across your Gmail, Drive, Calendar and Chat; Calendar (your calendars, events and free time), Tasks, Gmail and your Drive documents (found, read, written, changed, shared to read or comment, and removed) through Google's own MCP servers; YouTube on her screen and the Photos picker (your own project, personal mode); needs Nina 0.7.0",
+      "version": "0.19.0",
       "kind": "full",
       "category": "services/google",
       "source": {
         "source": "github",
         "repo": "nina-ai-dev/nina-google-plugin",
         "ref": "main",
-        "sha": "4e588056482bf5ebb18d33e516fa6c7e06c96578"
+        "sha": "ae7061936797180d52a280a1206f97ced777cce8"
       },
       "homepage": "https://github.com/nina-ai-dev/nina-google-plugin"
     },
@@ -79,29 +79,29 @@
     },
     {
       "name": "communication",
-      "description": "her own chat on your WhatsApp number: messages to and from her, the groups she reads (a linked device)",
-      "version": "0.5.1",
+      "description": "her own chat on your WhatsApp number: messages to and from her, the groups she reads (a linked device); needs Nina 0.7.0",
+      "version": "0.6.0",
       "kind": "endpoints",
       "category": "services/messaging",
       "source": {
         "source": "github",
         "repo": "nina-ai-dev/nina-communication-plugin",
         "ref": "main",
-        "sha": "abe4538d433303ba89e850c077845847d44060bb"
+        "sha": "bcf0dc426d43ad91596a4664e4d644f0dc8c0e03"
       },
       "homepage": "https://github.com/nina-ai-dev/nina-communication-plugin"
     },
     {
       "name": "tuya",
-      "description": "Your Tuya devices: lights, switches and sensors from your Smart Life account",
-      "version": "0.5.8",
+      "description": "Your Tuya devices: lights, switches and sensors from your Smart Life account; needs Nina 0.7.0",
+      "version": "0.6.0",
       "kind": "endpoints",
       "category": "management/devices",
       "source": {
         "source": "github",
         "repo": "nina-ai-dev/nina-tuya-plugin",
         "ref": "main",
-        "sha": "5ce5dec3453941f6fc6ac2ee2d2c2e73dcea570c"
+        "sha": "caf6dcd668c887d7474ad8546668e0b992de334f"
       },
       "homepage": "https://github.com/nina-ai-dev/nina-tuya-plugin"
     },
@@ -109,26 +109,26 @@
       "name": "prana",
       "kind": "endpoints",
       "category": "management/devices",
-      "version": "0.3.4",
-      "description": "Your Prana ventilation units: on, off, night and boost on your local Wi-Fi (their own API, no account); each unit in its room, one of her home's providers (its own process)",
+      "version": "0.4.0",
+      "description": "Your Prana ventilation units: on, off, night and boost on your local Wi-Fi (their own API, no account); each unit in its room, one of her home's providers (its own process); needs Nina 0.7.0",
       "source": {
         "source": "github",
         "repo": "nina-ai-dev/nina-prana-plugin",
         "ref": "main",
-        "sha": "9675cd1d8440e39786699b6ffff250e66909645c"
+        "sha": "ed4ef90786ee6ec9d9fa002deb56dcb4993636b7"
       }
     },
     {
       "name": "host",
       "kind": "endpoints",
       "category": "management/machines",
-      "version": "0.3.3",
-      "description": "this machine: how warm the computer Nina runs on is, against a limit you set (75 °C by default); and whether the owner's paired phone (Nina Pocket) is near it",
+      "version": "0.4.0",
+      "description": "this machine: how warm the computer Nina runs on is, against a limit you set (75 °C by default); and whether the owner's paired phone (Nina Pocket) is near it; needs Nina 0.7.0",
       "source": {
         "source": "github",
         "repo": "nina-ai-dev/nina-host-plugin",
         "ref": "main",
-        "sha": "e831d7c909825f5ddd4c9179ad4581909e60f485"
+        "sha": "41ae4ca3b85818cd0b33976829a25fc5279b2cd0"
       },
       "homepage": "https://github.com/nina-ai-dev/nina-host-plugin",
       "needs": [
@@ -139,13 +139,13 @@
       "name": "search",
       "kind": "endpoints",
       "category": "services/information",
-      "version": "0.1.1",
-      "description": "her own web search, with no server and no key: Google's programmable search, its results merged and ranked for her web_search",
+      "version": "0.2.0",
+      "description": "her own web search, with no server and no key: Google's programmable search, its results merged and ranked for her web_search; needs Nina 0.7.0",
       "source": {
         "source": "github",
         "repo": "nina-ai-dev/nina-search-plugin",
         "ref": "main",
-        "sha": "421242dfac632512bb8b8454e7006c9d1665a4c2"
+        "sha": "9572da75c1a0595021be21120755e88dc064be9d"
       },
       "homepage": "https://github.com/nina-ai-dev/nina-search-plugin"
     },
@@ -153,13 +153,13 @@
       "name": "travel",
       "kind": "endpoints",
       "category": "skills",
-      "version": "0.2.1",
-      "description": "public transport from Transitous: stops, journeys with their legs, changes and delays, and the next departures; a journey she holds is read again and its disruption said, as its source's (a WASM module, read-only)",
+      "version": "0.3.0",
+      "description": "public transport from Transitous: stops, journeys with their legs, changes and delays, and the next departures; a journey she holds is read again and its disruption said, as its source's (a WASM module, read-only); needs Nina 0.7.0",
       "source": {
         "source": "github",
         "repo": "nina-ai-dev/nina-travel-plugin",
         "ref": "main",
-        "sha": "00b65843173990d0f381e3cc22f7638b96b764b0"
+        "sha": "14331a13b21a5c725b2ff34e7a7d5f27e179d7f2"
       },
       "homepage": "https://github.com/nina-ai-dev/nina-travel-plugin"
     },
@@ -167,13 +167,13 @@
       "name": "feeds",
       "kind": "endpoints",
       "category": "services/information",
-      "version": "0.2.1",
-      "description": "news and blogs the person follows, from their RSS or Atom feeds: the newest stories, or just the headlines, each with its publisher (a WASM module; it follows or unfollows a feed only when asked)",
+      "version": "0.3.0",
+      "description": "news and blogs the person follows, from their RSS or Atom feeds: the newest stories, or just the headlines, each with its publisher (a WASM module; it follows or unfollows a feed only when asked); needs Nina 0.7.0",
       "source": {
         "source": "github",
         "repo": "nina-ai-dev/nina-feeds-plugin",
         "ref": "main",
-        "sha": "2ebe3af8130d8d8f01be6ce06f9def0338cae80a"
+        "sha": "3b5757440dcfefa1d40ee068c85686524318ba59"
       },
       "homepage": "https://github.com/nina-ai-dev/nina-feeds-plugin"
     },
@@ -181,13 +181,13 @@
       "name": "kitchen",
       "kind": "full",
       "category": "skills/home",
-      "version": "0.3.4",
-      "description": "the kitchen: shopping and cooking from the person's own Mealie and Grocy: shopping lists and their items, recipes and the week's meals, what is in stock or running short (her planner's pantry); and cooking a recipe step by step on her card, by the kitchen's own certified rules (a WASM module; buys nothing; was the provisioning plugin)",
+      "version": "0.4.0",
+      "description": "the kitchen: shopping and cooking from the person's own Mealie and Grocy: shopping lists and their items, recipes and the week's meals, what is in stock or running short (her planner's pantry); and cooking a recipe step by step on her card, by the kitchen's own certified rules (a WASM module; buys nothing; was the provisioning plugin); needs Nina 0.7.0",
       "source": {
         "source": "github",
         "repo": "nina-ai-dev/nina-kitchen-plugin",
         "ref": "main",
-        "sha": "6415e190d694fd6f6d39abd6616cf9460d783e91"
+        "sha": "59b359b485f723f0a2a4bcaf1a2279a44d302856"
       },
       "package_sha256": "d0a1d7b1199fc866de5214fc41ab8bce05ee6396ca3e8225589d5b99890c5b3d",
       "homepage": "https://github.com/nina-ai-dev/nina-kitchen-plugin"
@@ -196,13 +196,13 @@
       "name": "office-worker",
       "kind": "knowledge",
       "category": "skills/office",
-      "version": "0.4.8",
-      "description": "Studio communication assistant and community organizer",
+      "version": "0.5.0",
+      "description": "Studio communication assistant and community organizer; needs Nina 0.7.0",
       "source": {
         "source": "github",
         "repo": "nina-ai-dev/nina-office-worker",
         "ref": "main",
-        "sha": "5924e987fb35e85622792f3abc80ffd8926bad40"
+        "sha": "7f526edba9392e2f75613ebb584934739f2a0516"
       },
       "homepage": "https://github.com/nina-ai-dev/nina-office-worker"
     },
