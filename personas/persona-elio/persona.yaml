@@ -6,5 +6,6 @@ voice: {default: Enceladus, alternative: Umbriel}
 character: persona.md
 temperament: temperament.yaml
 face: face
+attires: {weekend: face, work: face-work, formal: face-formal}   # his everyday linen; a suit at the office; suit and tie when chosen
 wake: wake/wake.yaml
 credit: "Elio · MODEL 07 · #slopcore · AI-generated"

@@ -210,8 +210,8 @@
       "name": "persona-elio",
       "kind": "persona",
       "category": "persons",
-      "version": "0.1.0",
-      "description": "Elio: stands in for Nina a while — one head, her own voice (Enceladus), temperament and wake word. Elio · MODEL 07 · #slopcore · AI-generated",
+      "version": "0.2.0",
+      "description": "Elio: stands in for Nina a while — his everyday face and two attires (work, formal), her own voice (Enceladus), temperament and wake word. Elio · MODEL 07 · #slopcore · AI-generated",
       "source": {
         "source": "path",
         "path": "personas/persona-elio"
