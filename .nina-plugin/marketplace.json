@@ -221,7 +221,7 @@
       "name": "persona-juliette",
       "kind": "persona",
       "category": "persons",
-      "version": "0.1.0",
+      "version": "0.1.1-wake3",
       "description": "Juliette: stands in for Nina a while — one head, her own voice (Laomedeia), temperament and wake word. Juliette · MODEL 03 · #slopcore · AI-generated",
       "source": {
         "source": "path",
@@ -232,7 +232,7 @@
       "name": "persona-silas",
       "kind": "persona",
       "category": "persons",
-      "version": "0.1.0",
+      "version": "0.1.1-wake3",
       "description": "Silas: stands in for Nina a while — one head, her own voice (Algenib), temperament and wake word. Silas · MODEL 02 · #slopcore · AI-generated",
       "source": {
         "source": "path",
