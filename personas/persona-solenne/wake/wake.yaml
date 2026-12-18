@@ -1,5 +1,5 @@
 model: solenne.onnx
-# v3 (2026-12-18, TEST, not released): trained as Elio's v3 on five TTS families' voices and accents (Kokoro,
+# v3 (2026-12-18, released after the Pixel check): trained as Elio's v3 on five TTS families' voices and accents (Kokoro,
 # espeak-ng, RHVoice, Paradee, Piper), each family's own voices held out. Held-out voices at 0.95: paradee 100%,
 # piper 90%, kokoro 88%, rhvoice 60%, espeak 58%; false wakes 2.34 an hour on openWakeWord's validation audio (0.56 at 0.99);
 # the other names 0% each; near words at 0.95: Solange 67%, solemn 46%, so when 38%, so long 21%, Solomon 12%, sullen 12%.
