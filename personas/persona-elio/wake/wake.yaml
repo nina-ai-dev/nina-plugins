@@ -1,5 +1,9 @@
 model: elio.onnx
-# v3 (2026-12-18, released after the Pixel check): trained on five TTS families' voices and accents (Kokoro,
-# espeak-ng, RHVoice, Paradee, Piper). Held-out voices at 0.95: recall 34-60% per family (v1 at 0.8: 4-90%, 90% only
-# on Paradee's voices); false wakes 1.7 an hour on openWakeWord's validation audio (v1 0.09).
-threshold: 0.95
+# v4 (2026-12-18, TEST, not released; the user: recall first, "false positives are okay ... it's only the beginning of
+# the conversation"): v3's positives, and negatives only plain everyday sentences and openWakeWord's background audio,
+# no name-like words (v3's near-word negatives were names as voices say them, and cost half the real "Elio"s).
+# Held-out voices at 0.5: espeak 87%, kokoro 80%, paradee 93%, piper 84%, rhvoice 96% (v3 at 0.95: 34-60%);
+# false wakes 11 an hour on openWakeWord's validation audio (6.1 at 0.8; v3 at 0.95: 1.7). Other personas' names 0%;
+# near words at 0.5: Helio 88%, Hey Leo 83%, Leo 79%, Cleo 46%, Elia 38%, Emilio 38%, Delia 33%, Elliot 33%;
+# Hello, Hey hello, Ello, Ellie, Jello 0%. Say "Hey Elio": on a phone a bare name loses its start after quiet.
+threshold: 0.5

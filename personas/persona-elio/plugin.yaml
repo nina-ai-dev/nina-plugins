@@ -1,6 +1,6 @@
 name: persona-elio
 title: Elio
-version: 0.2.1
+version: 0.2.2-wake4
 kind: persona
 category: persons
 provides: {persona: elio}
