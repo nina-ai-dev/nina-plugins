@@ -1,5 +1,5 @@
 model: teodor.onnx
-# v3 (2026-12-18, TEST, not released): trained as Elio's v3 on five TTS families' voices and accents (Kokoro,
+# v3 (2026-12-18, released; the user chose 0.95): trained as Elio's v3 on five TTS families' voices and accents (Kokoro,
 # espeak-ng, RHVoice, Paradee, Piper), each family's own voices held out. Held-out voices at 0.95: paradee 100%,
 # rhvoice 70%, kokoro 67%, espeak 63%; false wakes 5.70 an hour on openWakeWord's validation audio (2.06 at 0.99);
 # the other names 0% each; near words at 0.95: Theodora 42%, Feodor 12%, Tudor 8%, "tea or" 8%, the rest 0%.

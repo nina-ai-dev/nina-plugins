@@ -1,6 +1,6 @@
 name: persona-teodor
 title: Teodor
-version: 0.1.1-wake3
+version: 0.1.1
 kind: persona
 category: persons
 provides: {persona: teodor}
