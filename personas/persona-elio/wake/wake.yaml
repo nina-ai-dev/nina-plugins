@@ -1,5 +1,5 @@
 model: elio.onnx
-# v4 (2026-12-18, TEST, not released; the user: recall first, "false positives are okay ... it's only the beginning of
+# v4 (2026-12-18, released; the user: recall first, "false positives are okay ... it's only the beginning of
 # the conversation"): v3's positives, and negatives only plain everyday sentences and openWakeWord's background audio,
 # no name-like words (v3's near-word negatives were names as voices say them, and cost half the real "Elio"s).
 # Held-out voices at 0.5: espeak 87%, kokoro 80%, paradee 93%, piper 84%, rhvoice 96% (v3 at 0.95: 34-60%);
