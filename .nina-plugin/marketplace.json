@@ -79,15 +79,15 @@
     },
     {
       "name": "communication",
-      "description": "her own chat on your WhatsApp number: messages to and from her, the groups she reads (a linked device); needs Nina 0.7.0",
-      "version": "0.6.0",
+      "description": "her own chat on your WhatsApp number: messages to and from her, the groups she reads (a linked device); needs Nina 0.7.0 [TEST s-d94b4fc0 L6a: 1a837c0, not a release]",
+      "version": "0.6.1-l6a",
       "kind": "endpoints",
       "category": "services/messaging",
       "source": {
         "source": "github",
         "repo": "nina-ai-dev/nina-communication-plugin",
-        "ref": "main",
-        "sha": "bcf0dc426d43ad91596a4664e4d644f0dc8c0e03"
+        "ref": "test/l6a-1a837c0",
+        "sha": "e81a3db4a148677baf5b70b32d5aa86406592601"
       },
       "homepage": "https://github.com/nina-ai-dev/nina-communication-plugin"
     },
