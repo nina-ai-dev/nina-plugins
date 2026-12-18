@@ -1,2 +1,6 @@
 model: juliette.onnx
-threshold: 0.9   # measured 2026-12-06 (wake/RESULTS.md): false wakes at most 0.1 an hour on openWakeWord validation audio
+# v3 (2026-12-18, released after the Pixel check): trained as Elio's v3 on five TTS families' voices and
+# accents (Kokoro, espeak-ng, RHVoice, Paradee, Piper), each family's own voices held out. Held-out voices at 0.95:
+# paradee 100%, rhvoice 96%, piper 86%, kokoro 80%, espeak 43% (v1 at 0.8: 0-99%); false wakes 1.12 an hour on openWakeWord's validation audio (v1 0.19 at 0.8);
+# the other names 0% each; Joliet 8%.
+threshold: 0.95

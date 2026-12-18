@@ -1,6 +1,6 @@
 name: persona-juliette
 title: Juliette
-version: 0.1.0
+version: 0.1.1
 kind: persona
 category: persons
 provides: {persona: juliette}
