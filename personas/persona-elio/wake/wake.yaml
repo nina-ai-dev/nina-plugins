@@ -1,2 +1,6 @@
 model: elio.onnx
-threshold: 0.8   # measured 2026-12-06 (wake/RESULTS.md): false wakes at most 0.1 an hour on openWakeWord validation audio
+# TEST (branch test/elio-wake-v3, 2026-12-18; not main): v3, trained on five TTS families' voices and accents (Kokoro,
+# espeak-ng, RHVoice, Paradee, Piper). Held-out voices at 0.95: recall 34-60% per family (v1 at 0.8: 4-90%, 90% only
+# on Paradee's voices); false wakes 1.7 an hour on openWakeWord's validation audio (v1 0.09). For the Pixel check
+# against v1 (main, 0.8); not to ship before it.
+threshold: 0.95
