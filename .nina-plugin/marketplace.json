@@ -199,13 +199,13 @@
       "targets": ["host", "android"],
       "kind": "full",
       "category": "skills/home",
-      "version": "0.4.1",
-      "description": "the kitchen: shopping and cooking from the person's own Mealie and Grocy: shopping lists and their items, recipes and the week's meals, what is in stock or running short (her planner's pantry); and cooking a recipe step by step on her card, by the kitchen's own certified rules (a WASM module; buys nothing; was the provisioning plugin); needs Nina 0.7.0",
+      "version": "0.5.0",
+      "description": "the kitchen out of the box: what is in and what runs low, kept by Nina herself (nothing to host); one shopping list (her own, or the person's Mealie or Grocy); recipes from a page's address, kept; a calorie estimate with its basis; the Kitchen card; and cooking a recipe step by step on her card, by the kitchen's own certified rules (a WASM module; buys nothing); needs Nina 0.7.0",
       "source": {
         "source": "github",
         "repo": "nina-ai-dev/nina-kitchen-plugin",
-        "ref": "release/0.4",
-        "sha": "9e5b5206ff209a701cb2d54b9a9aebba8d15fd3c"
+        "ref": "main",
+        "sha": "1b1813af13c3216c428c654d9ee4dbdb1efdaa7a"
       },
       "package_sha256": "d0a1d7b1199fc866de5214fc41ab8bce05ee6396ca3e8225589d5b99890c5b3d",
       "homepage": "https://github.com/nina-ai-dev/nina-kitchen-plugin"
