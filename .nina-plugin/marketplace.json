@@ -20,13 +20,13 @@
       "targets": ["host", "android"],
       "kind": "knowledge",
       "category": "skills/home",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "description": "Nina on house premises: the household's charter, its map and home interface, its people and day; needs Nina 0.7.0",
       "source": {
         "source": "github",
         "repo": "nina-ai-dev/nina-household-plugin",
         "ref": "main",
-        "sha": "9c2f1f8301bab197bf53569b84c4642a6a5cb0bc"
+        "sha": "83d745897c81c45ffdbf9bccee91a2db16315418"
       },
       "homepage": "https://github.com/nina-ai-dev/nina-household-plugin"
     },
