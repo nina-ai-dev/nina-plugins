@@ -37,6 +37,7 @@
       "version": "0.6.0",
       "kind": "full",
       "category": "management/devices",
+      "brings": ["household"],
       "source": {
         "source": "github",
         "repo": "nina-ai-dev/nina-ha-plugin",
@@ -100,14 +101,15 @@
       "name": "tuya",
       "targets": ["host", "android"],
       "description": "Your Tuya devices: lights, switches and sensors from your Smart Life account; needs Nina 0.7.0",
-      "version": "0.6.2",
+      "version": "0.6.3",
       "kind": "endpoints",
       "category": "management/devices",
+      "brings": ["household"],
       "source": {
         "source": "github",
         "repo": "nina-ai-dev/nina-tuya-plugin",
         "ref": "main",
-        "sha": "c5c90b45bbebb7420bfc868cc4e5273f9d78636b"
+        "sha": "c763e1f193ecf766de9175c70bb5707cf8c40ae1"
       },
       "homepage": "https://github.com/nina-ai-dev/nina-tuya-plugin"
     },
@@ -118,6 +120,7 @@
       "category": "management/devices",
       "version": "0.4.1",
       "description": "Your Prana ventilation units: on, off, night and boost on your local Wi-Fi (their own API, no account); each unit in its room, one of her home's providers (its own process); needs Nina 0.7.0 (its scan: a Nina after 0.7.1)",
+      "brings": ["household"],
       "source": {
         "source": "github",
         "repo": "nina-ai-dev/nina-prana-plugin",
@@ -130,13 +133,13 @@
       "targets": ["host"],
       "kind": "endpoints",
       "category": "management/machines",
-      "version": "0.4.0",
+      "version": "0.4.1",
       "description": "this machine: how warm the computer Nina runs on is, against a limit you set (75 °C by default); and whether the owner's paired phone (Nina Pocket) is near it; needs Nina 0.7.0",
       "source": {
         "source": "github",
         "repo": "nina-ai-dev/nina-host-plugin",
         "ref": "main",
-        "sha": "41ae4ca3b85818cd0b33976829a25fc5279b2cd0"
+        "sha": "aa6d12e3fa7de5b5d8b6343dd8e6f2aedc1378f8"
       },
       "homepage": "https://github.com/nina-ai-dev/nina-host-plugin",
       "needs": [
@@ -163,13 +166,13 @@
       "targets": ["host", "android"],
       "kind": "endpoints",
       "category": "skills",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "description": "public transport from Transitous: stops, journeys with their legs, changes and delays, and the next departures; a journey she holds is read again and its disruption said, as its source's (a WASM module, read-only); needs Nina 0.7.0",
       "source": {
         "source": "github",
         "repo": "nina-ai-dev/nina-travel-plugin",
         "ref": "main",
-        "sha": "14331a13b21a5c725b2ff34e7a7d5f27e179d7f2"
+        "sha": "24f0fa1591f18be02ae4b40f665ac763b57452fa"
       },
       "homepage": "https://github.com/nina-ai-dev/nina-travel-plugin"
     },
@@ -193,31 +196,31 @@
       "targets": ["host", "android"],
       "kind": "full",
       "category": "skills/home",
-      "version": "0.4.0",
+      "version": "0.4.1",
       "description": "the kitchen: shopping and cooking from the person's own Mealie and Grocy: shopping lists and their items, recipes and the week's meals, what is in stock or running short (her planner's pantry); and cooking a recipe step by step on her card, by the kitchen's own certified rules (a WASM module; buys nothing; was the provisioning plugin); needs Nina 0.7.0",
       "source": {
         "source": "github",
         "repo": "nina-ai-dev/nina-kitchen-plugin",
-        "ref": "main",
-        "sha": "59b359b485f723f0a2a4bcaf1a2279a44d302856"
+        "ref": "release/0.4",
+        "sha": "9e5b5206ff209a701cb2d54b9a9aebba8d15fd3c"
       },
       "package_sha256": "d0a1d7b1199fc866de5214fc41ab8bce05ee6396ca3e8225589d5b99890c5b3d",
       "homepage": "https://github.com/nina-ai-dev/nina-kitchen-plugin"
     },
     {
-      "name": "office-worker",
+      "name": "personality",
       "targets": ["host", "android"],
       "kind": "knowledge",
-      "category": "skills/office",
-      "version": "0.5.0",
-      "description": "Studio communication assistant and community organizer; needs Nina 0.7.0",
+      "category": "skills",
+      "version": "0.6.0",
+      "description": "Nina's personality: what she attends to, what she promised, the people around her; the one shipped in Nina, and its later versions in her place",
       "source": {
         "source": "github",
-        "repo": "nina-ai-dev/nina-office-worker",
+        "repo": "nina-ai-dev/nina-personality-plugin",
         "ref": "main",
-        "sha": "7f526edba9392e2f75613ebb584934739f2a0516"
+        "sha": "afe0122afaae334a3cd9cc7ed0e5c93c7df9d254"
       },
-      "homepage": "https://github.com/nina-ai-dev/nina-office-worker"
+      "homepage": "https://github.com/nina-ai-dev/nina-personality-plugin"
     },
     {
       "name": "persona-elio",

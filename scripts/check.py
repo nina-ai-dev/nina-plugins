@@ -17,7 +17,8 @@ every tool as a read or a deed on a class, its readings and the skills it provid
 does not name (nina-narratives methodology/ONTOLOGY-FIRST.md). A builtin's data part is reported, not failed, until
 the app honours its adapter. A plugin that brings rules of its own (module: package:) is listed with their pin,
 package_sha256 (what a person trusts when installing: Nina loads its rules only when their digest is that), and with
---fetch the pinned commit's package must have that digest (nina-live's ontolink.Digest)."""
+--fetch the pinned commit's package must have that digest (nina-live's ontolink.Digest). What an install brings along
+(brings:) must be plugins of the same listing."""
 import json
 import os
 import re
@@ -99,6 +100,21 @@ def targets(name, entry, path=None, strict=True):
         print("note %s: its pinned plugin.yaml says no targets yet; the listing's %s count until its next release" % (name, ", ".join(t)))
     elif sorted(own) != sorted(t):
         fail("%s: listed for %s, its plugin.yaml says %s" % (name, ", ".join(t), ", ".join(own)))
+
+
+def brings(m):
+    """Each plugin a listing says an install brings along (brings: nina-live market.Entry.Brings, e.g. a device plugin's
+    household) is another plugin of the same listing: her store installs it from there."""
+    names = {e.get("name") for e in m.get("plugins", [])}
+    for e in m.get("plugins", []):
+        b = e.get("brings")
+        if b is None:
+            continue
+        if not isinstance(b, list) or not all(isinstance(x, str) for x in b) or len(set(b)) != len(b):
+            fail("%s: brings %r (a list of plugin names, each once)" % (e.get("name"), b))
+        for x in b:
+            if x == e.get("name") or x not in names:
+                fail("%s: brings %s, which is %s" % (e.get("name"), x, "itself" if x == e.get("name") else "not in this listing"))
 
 
 def fail(msg):
@@ -251,6 +267,7 @@ def main():
     if not m.get("owner", {}).get("name"):
         fail("no owner name")
     seen, known = set(), categories(m)
+    brings(m)
     for e in m.get("plugins", []):
         n = e.get("name", "")
         if not NAME.match(n) or n in seen:
