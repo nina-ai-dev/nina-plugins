@@ -20,6 +20,12 @@ Her settings list the plugins as a tree. Two things make it:
 - **A plugin's tag** is its own: `category` in its `plugin.yaml`, `branch` or `branch/group`. Nina reads it from the
   plugin she loaded. The copy in a plugin's entry here only places one not installed yet; `check.py` refuses a copy
   that differs from the plugin's, or a category that is not listed.
+- **The devices a plugin is deployed on** are its own too: `targets` in its `plugin.yaml`, of `host` (a computer of
+  her own, a Pi or a PC), `android` (her app on a phone or a tablet) and `ios` (her app on an iPhone or iPad, when she
+  runs there); every entry here carries a copy. Her store offers only the plugins for the device she runs on, and
+  refuses to install another's (by its entry, then by its plugin.yaml). Today `host` is for a computer only, and
+  `nina-android` for Android only; the rest are for both. `check.py` refuses an entry without targets, an unknown
+  one, or one that differs from its plugin.yaml's (a pinned release from before the tag is noted until its next).
 
 | Branch | What is there | Today |
 |---|---|---|
@@ -56,7 +62,7 @@ A marketplace is any git repository with a `.nina-plugin/marketplace.json`:
 ```json
 {"name": "their-plugins", "owner": {"name": "A developer", "url": "https://example.org"},
  "plugins": [
-   {"name": "weather", "kind": "endpoints", "category": "services/information", "version": "0.2.0", "description": "the forecast",
+   {"name": "weather", "kind": "endpoints", "category": "services/information", "targets": ["host", "android"], "version": "0.2.0", "description": "the forecast",
     "source": {"source": "github", "repo": "someone/nina-weather", "ref": "main", "sha": "<40-hex commit>"}},
    {"name": "chess", "kind": "knowledge", "source": "./plugins/chess"},
    {"name": "pager", "source": {"source": "git", "url": "https://git.example.org/pager.git", "ref": "v1"}}]}

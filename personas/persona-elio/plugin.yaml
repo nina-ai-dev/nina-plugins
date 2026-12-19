@@ -3,4 +3,5 @@ title: Elio
 version: 0.2.2
 kind: persona
 category: persons
+targets: [host, android]       # the devices it is deployed on (nina-live market/targets.go)
 provides: {persona: elio}

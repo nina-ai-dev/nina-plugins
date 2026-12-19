@@ -4,7 +4,8 @@
   python3 scripts/check.py [MARKETPLACE_DIR] [--fetch]
 
 The listing: .nina-plugin/marketplace.json, its name and each plugin's a lowercase name (letters, digits, -), once
-each; each with its category (its place in her settings' tree), each source one Nina knows (a ./path inside the repository, github, git, builtin). With --fetch, each github
+each; each with its category (its place in her settings' tree) and its targets (the devices it is deployed on: host,
+android, ios; the same as its plugin.yaml's), each source one Nina knows (a ./path inside the repository, github, git, builtin). With --fetch, each github
 or git source is fetched at its ref (and its pinned sha) and its plugin.yaml must carry the listed name, as
 nina-plugin install requires; and its web/ cards must talk to Nina only through her panel (/api/do, /api/state,
 /api/events): no Home Assistant service call (callService, callWS, callApi, /api/services), since a card in Home
@@ -54,6 +55,50 @@ def category(name, entry, known, path=None):
         m = re.match(r"^category:\s*['\"]?([^'\"#\s]+)", line)
         if m and m.group(1) != c:
             fail("%s: listed under %s, its plugin.yaml says %s" % (name, c, m.group(1)))
+
+
+TARGETS = ("host", "android", "ios")  # nina-live market/targets.go: a computer (Pi, PC), her app on Android, on iOS
+
+
+def yaml_targets(path):
+    """A plugin.yaml's targets (targets: [a, b], or a block list under targets:); None when it says none."""
+    lines = open(os.path.join(path, "plugin.yaml")).read().splitlines()
+    for i, line in enumerate(lines):
+        m = re.match(r"^targets:\s*(.*?)\s*(#.*)?$", line)
+        if not m:
+            continue
+        v = m.group(1)
+        if v.startswith("["):
+            return [x.strip().strip("'\"") for x in v.strip("[]").split(",") if x.strip()]
+        out = []
+        for l in lines[i + 1:]:
+            mm = re.match(r"^\s+-\s*['\"]?([\w-]+)", l)
+            if not mm:
+                break
+            out.append(mm.group(1))
+        return out
+    return None
+
+
+def targets(name, entry, path=None, strict=True):
+    """The devices it is deployed on (the user, 2026-12-19: "we need the tag in plugin, which is reflected in
+    marketplace, and installation on device should match this tag"): the listing's copy is required, known and once
+    each, and the same as its plugin.yaml's. A pinned release from before the tag (strict=False) is reported until its
+    next release, as Nina reads the listing's copy then."""
+    t = entry.get("targets")
+    if not t or not isinstance(t, list):
+        fail("%s: no targets (the devices it is deployed on: %s)" % (name, ", ".join(TARGETS)))
+    if len(set(t)) != len(t) or any(x not in TARGETS for x in t):
+        fail("%s: targets %r (each once, of %s)" % (name, t, ", ".join(TARGETS)))
+    if path is None:
+        return
+    own = yaml_targets(path)
+    if own is None:
+        if strict:
+            fail("%s: its plugin.yaml says no targets (the listing says %s)" % (name, ", ".join(t)))
+        print("note %s: its pinned plugin.yaml says no targets yet; the listing's %s count until its next release" % (name, ", ".join(t)))
+    elif sorted(own) != sorted(t):
+        fail("%s: listed for %s, its plugin.yaml says %s" % (name, ", ".join(t), ", ".join(own)))
 
 
 def fail(msg):
@@ -212,6 +257,7 @@ def main():
             fail("plugin name %r (lowercase letters, digits, -; once each)" % n)
         seen.add(n)
         category(n, e, known)
+        targets(n, e)
         s = e.get("source")
         if isinstance(s, str):
             s = {"source": "path", "path": s}
@@ -223,6 +269,7 @@ def main():
             if plugin_name(p) != n:
                 fail("%s: %s's plugin.yaml names %s" % (n, s["path"], plugin_name(p)))
             category(n, e, known, p)
+            targets(n, e, p)
             cards_ok(n, p)
             runs(n, p)
             tied(n, p)
@@ -242,6 +289,7 @@ def main():
                     if plugin_name(d) != n:
                         fail("%s: %s's plugin.yaml names %s" % (n, url, plugin_name(d)))
                     category(n, e, known, d)
+                    targets(n, e, d, strict=False)
                     cards_ok(n, d)
                     runs(n, d)
                     tied(n, d)
@@ -261,11 +309,12 @@ def main():
                     if plugin_name(sub) != n:
                         fail("%s: its data part's plugin.yaml names %s" % (n, plugin_name(sub)))
                     category(n, e, known, sub)
+                    targets(n, e, sub, strict=False)
                     cards_ok(n, sub)
                     tied(n, sub, must=False)
         else:
             fail("%s: source %r (./path, github, git, builtin)" % (n, kind))
-        print("ok  %-20s %-9s %-22s %s" % (n, e.get("kind", ""), e["category"], kind))
+        print("ok  %-20s %-9s %-22s %-13s %s" % (n, e.get("kind", ""), e["category"], "+".join(e["targets"]), kind))
     print("%s: %d plugins" % (m["name"], len(seen)))
 
 
