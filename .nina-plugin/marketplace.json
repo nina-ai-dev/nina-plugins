@@ -199,13 +199,13 @@
       "targets": ["host", "android"],
       "kind": "full",
       "category": "skills/home",
-      "version": "0.5.1",
-      "description": "the kitchen out of the box: what is in and what runs low, kept by Nina herself (nothing to host); one shopping list (her own, or the person's Mealie or Grocy); recipes from a page's address, kept; a calorie estimate with its basis; the Kitchen card; and cooking a recipe step by step on her card, by the kitchen's own certified rules (a WASM module; buys nothing); needs Nina 0.7.0",
+      "version": "0.6.0",
+      "description": "the kitchen out of the box: what is in and what runs low, kept by Nina herself (nothing to host); one shopping list of her own; recipes from a page's address, kept, a kept recipe's ingredients put on the list; a calorie estimate with its basis; the Kitchen card; and cooking a recipe step by step on her card, by the kitchen's own certified rules (a WASM module; buys nothing); needs Nina 0.7.0",
       "source": {
         "source": "github",
         "repo": "nina-ai-dev/nina-kitchen-plugin",
         "ref": "main",
-        "sha": "cd8f43d38499796b73788f7400cc06e40a50b316"
+        "sha": "58157f7e57816dd3f939fe78c5a091bc9b7df8fa"
       },
       "package_sha256": "d0a1d7b1199fc866de5214fc41ab8bce05ee6396ca3e8225589d5b99890c5b3d",
       "homepage": "https://github.com/nina-ai-dev/nina-kitchen-plugin"
