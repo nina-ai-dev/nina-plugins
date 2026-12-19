@@ -117,6 +117,69 @@ def brings(m):
                 fail("%s: brings %s, which is %s" % (e.get("name"), x, "itself" if x == e.get("name") else "not in this listing"))
 
 
+def replaced_by(m):
+    """A listing's replaced_by (nina-live market.Entry.ReplacedBy): the plugins a Nina that knows it installs in this
+    one's place, and replaces it with where it is installed. Each another plugin of the same listing."""
+    names = {e.get("name") for e in m.get("plugins", [])}
+    for e in m.get("plugins", []):
+        r = e.get("replaced_by")
+        if r is None:
+            continue
+        if not isinstance(r, list) or not r or not all(isinstance(x, str) for x in r) or len(set(r)) != len(r):
+            fail("%s: replaced_by %r (a list of plugin names, each once)" % (e.get("name"), r))
+        for x in r:
+            if x == e.get("name") or x not in names:
+                fail("%s: replaced_by %s, which is %s" % (e.get("name"), x, "itself" if x == e.get("name") else "not in this listing"))
+
+
+ONTOLOGY_DIGEST = re.compile(r"^[0-9a-f]{12}$")
+
+
+def semver(v):
+    return tuple(int(x) for x in v.split(".")) if re.match(r"^\d+\.\d+\.\d+$", v or "") else None
+
+
+def versions(name, entry):
+    """A listing's versions (nina-live market.Entry.Versions), newest first: what a Nina that knows them installs, the
+    first whose ontologies name hers; the top level stays what an older Nina installs. Each {version, source (github,
+    a full commit), ontologies (her ontology's digests, 12 hex digits: `nina-plugin ontology DIR`), package_sha256?,
+    certificate?}. Returns them, to be fetched."""
+    vs = entry.get("versions")
+    if vs is None:
+        return []
+    if not isinstance(vs, list) or not vs:
+        fail("%s: versions %r (a list, newest first)" % (name, vs))
+    last = None
+    for v in vs:
+        if not isinstance(v, dict) or set(v) - {"version", "source", "ontologies", "package_sha256", "certificate"}:
+            fail("%s: versions item %r (version, source, ontologies, package_sha256, certificate)" % (name, v))
+        sv = semver(v.get("version"))
+        if sv is None:
+            fail("%s: versions item's version %r (MAJOR.MINOR.PATCH)" % (name, v.get("version")))
+        if last is not None and not sv < last:
+            fail("%s: versions out of order at %s (newest first, each once)" % (name, v["version"]))
+        last = sv
+        s = v.get("source") or {}
+        if s.get("source") != "github" or not re.match(r"^[\w.-]+/[\w.-]+$", s.get("repo", "")) \
+                or not re.match(r"^[0-9a-f]{40}$", s.get("sha", "")):
+            fail("%s %s: source %r (github, owner/repo, a full commit)" % (name, v["version"], s))
+        o = v.get("ontologies")
+        if not isinstance(o, list) or not o or not all(isinstance(x, str) and ONTOLOGY_DIGEST.match(x) for x in o):
+            fail("%s %s: ontologies %r (her ontology's digests, 12 hex digits each)" % (name, v["version"], o))
+        pin = v.get("package_sha256")
+        if pin is not None and not SHA256.match(pin):
+            fail("%s %s: package_sha256 %r (64 lowercase hex digits)" % (name, v["version"], pin))
+    return vs
+
+
+def plugin_version(path):
+    try:
+        import yaml
+        return str((yaml.safe_load(open(os.path.join(path, "plugin.yaml"))) or {}).get("version", ""))
+    except (OSError, ImportError):
+        return None
+
+
 def fail(msg):
     print("check:", msg, file=sys.stderr)
     sys.exit(1)
@@ -268,6 +331,7 @@ def main():
         fail("no owner name")
     seen, known = set(), categories(m)
     brings(m)
+    replaced_by(m)
     for e in m.get("plugins", []):
         n = e.get("name", "")
         if not NAME.match(n) or n in seen:
@@ -331,6 +395,22 @@ def main():
                     tied(n, sub, must=False)
         else:
             fail("%s: source %r (./path, github, git, builtin)" % (n, kind))
+        for v in versions(n, e):
+            if not fetch:
+                continue
+            with tempfile.TemporaryDirectory() as d:
+                subprocess.run(["git", "clone", "-q", "https://github.com/%s.git" % v["source"]["repo"], d], check=True)
+                subprocess.run(["git", "-C", d, "checkout", "-q", v["source"]["sha"]], check=True)
+                if plugin_name(d) != n:
+                    fail("%s %s: its plugin.yaml names %s" % (n, v["version"], plugin_name(d)))
+                if plugin_version(d) not in (None, v["version"]):
+                    fail("%s %s: its plugin.yaml says version %s" % (n, v["version"], plugin_version(d)))
+                category(n, e, known, d)
+                targets(n, e, d, strict=False)
+                cards_ok(n, d)
+                runs(n, d)
+                tied(n, d)
+                pinned("%s %s" % (n, v["version"]), v, d)
         print("ok  %-20s %-9s %-22s %-13s %s" % (n, e.get("kind", ""), e["category"], "+".join(e["targets"]), kind))
     print("%s: %d plugins" % (m["name"], len(seen)))
 

@@ -20,14 +20,17 @@
       "targets": ["host", "android"],
       "kind": "knowledge",
       "category": "skills/home",
-      "version": "0.3.0",
+      "version": "0.2.0",
       "description": "Nina on house premises: the household's charter, its map and home interface, its people and day; needs Nina 0.7.0",
       "source": {
         "source": "github",
         "repo": "nina-ai-dev/nina-household-plugin",
         "ref": "main",
-        "sha": "83d745897c81c45ffdbf9bccee91a2db16315418"
+        "sha": "9c2f1f8301bab197bf53569b84c4642a6a5cb0bc"
       },
+      "versions": [
+        {"version": "0.3.0", "source": {"source": "github", "repo": "nina-ai-dev/nina-household-plugin", "sha": "bb5f892b5593ab819782bbc1db8d36afc1df2321"}, "ontologies": ["645b50623250"]}
+      ],
       "homepage": "https://github.com/nina-ai-dev/nina-household-plugin"
     },
     {
@@ -208,6 +211,22 @@
       "homepage": "https://github.com/nina-ai-dev/nina-kitchen-plugin"
     },
     {
+      "name": "office-worker",
+      "targets": ["host", "android"],
+      "kind": "knowledge",
+      "category": "skills/office",
+      "version": "0.5.0",
+      "description": "Studio communication assistant and community organizer; needs Nina 0.7.0",
+      "replaced_by": ["personality", "household"],
+      "source": {
+        "source": "github",
+        "repo": "nina-ai-dev/nina-office-worker",
+        "ref": "main",
+        "sha": "7f526edba9392e2f75613ebb584934739f2a0516"
+      },
+      "homepage": "https://github.com/nina-ai-dev/nina-office-worker"
+    },
+    {
       "name": "personality",
       "targets": ["host", "android"],
       "kind": "knowledge",
@@ -220,6 +239,9 @@
         "ref": "main",
         "sha": "afe0122afaae334a3cd9cc7ed0e5c93c7df9d254"
       },
+      "versions": [
+        {"version": "0.6.0", "source": {"source": "github", "repo": "nina-ai-dev/nina-personality-plugin", "sha": "55e55477b360eaa1b75a7bf3498faf55ff5573f9"}, "ontologies": ["645b50623250"]}
+      ],
       "homepage": "https://github.com/nina-ai-dev/nina-personality-plugin"
     },
     {
