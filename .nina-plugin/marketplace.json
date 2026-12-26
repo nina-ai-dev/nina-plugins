@@ -65,6 +65,21 @@
       "homepage": "https://github.com/nina-ai-dev/nina-google-plugin"
     },
     {
+      "name": "visitor-form",
+      "targets": ["host", "android"],
+      "kind": "endpoints",
+      "category": "skills/office",
+      "version": "0.1.1",
+      "description": "the office's visitor form (GDPR): when she greets a visitor, the form on her screen, signed there with a pen; the signed PDF kept in her Google Drive (folder Visitors); her WhatsApp groups told \"Visitor arrived at HH:MM. Please be polite.\"; needs Nina 0.7.0 and her Google sign-in",
+      "source": {
+        "source": "github",
+        "repo": "nina-ai-dev/nina-visitor-plugin",
+        "ref": "main",
+        "sha": "f4cb4d06a0643b881e9e544349e0fe6ed599c92f"
+      },
+      "homepage": "https://github.com/nina-ai-dev/nina-visitor-plugin"
+    },
+    {
       "name": "nina-android",
       "targets": ["android"],
       "description": "the tablet's and the phone's own tools, opening things only (a page, a map, a dialer, an app), and the device's media player as the music domain's backend",
