@@ -84,13 +84,13 @@
       "targets": ["host", "android"],
       "kind": "endpoints",
       "category": "skills/office",
-      "version": "0.3.0",
-      "description": "office directions: the staff draw the floors in its map editor and check the words; asked the way, she says them, her screen draws the route with a QR code for the visitor's phone (an hour); kept in her Google Drive (folder Maps); needs Nina 0.7.0 and her Google sign-in",
+      "version": "0.3.1",
+      "description": "office directions: the staff draw the floors in its map editor (a plan photo traced in their own ChatGPT or Gemini) and upload the map in her Settings, merged by building; asked the way, she says them, her screen draws the route with a QR code for the visitor's phone (an hour); kept in her Google Drive (folder Maps); needs Nina 0.7.0 and her Google sign-in",
       "source": {
         "source": "github",
         "repo": "nina-ai-dev/nina-mapper",
         "ref": "main",
-        "sha": "68a7e0cfbdec0da902887cfe6738399871a833de"
+        "sha": "8a9dd4e892c0c9651f496c47df275eccd66a900d"
       },
       "homepage": "https://github.com/nina-ai-dev/nina-mapper"
     },
