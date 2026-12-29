@@ -235,7 +235,7 @@
         "source": "github",
         "repo": "nina-ai-dev/nina-kitchen-plugin",
         "ref": "main",
-        "sha": "20358a7f5e21c5a96b4f293e952fe1b192d4c1ed"
+        "sha": "1caabcdfa399f08747055c421f1603ed737046ce"
       },
       "package_sha256": "d0a1d7b1199fc866de5214fc41ab8bce05ee6396ca3e8225589d5b99890c5b3d",
       "homepage": "https://github.com/nina-ai-dev/nina-kitchen-plugin"
