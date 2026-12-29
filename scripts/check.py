@@ -369,6 +369,8 @@ def main():
                         subprocess.run(["git", "-C", d, "checkout", "-q", s["sha"]], check=True)
                     if plugin_name(d) != n:
                         fail("%s: %s's plugin.yaml names %s" % (n, url, plugin_name(d)))
+                    if s.get("sha") and e.get("version") and plugin_version(d) not in (None, e["version"]):
+                        fail("%s %s: its plugin.yaml at the pinned sha says version %s" % (n, e["version"], plugin_version(d)))
                     category(n, e, known, d)
                     targets(n, e, d, strict=False)
                     cards_ok(n, d)
