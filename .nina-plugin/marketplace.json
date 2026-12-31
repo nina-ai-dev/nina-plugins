@@ -69,13 +69,13 @@
       "targets": ["android"],
       "kind": "endpoints",
       "category": "skills/home",
-      "version": "0.1.5",
+      "version": "0.1.6",
       "description": "the camera, when you allow it (its switch): she is told what it sees in words, never a picture or a face (her Gemini models tell the scene, the next when one refuses); photos for her album only with the person's yes (a visitor's named as their signed form); a security mode while everybody is away; needs Nina Pocket 0.1.163",
       "source": {
         "source": "github",
         "repo": "nina-ai-dev/nina-camera-plugin",
         "ref": "main",
-        "sha": "5098b5872383341e883d4f7124909e16f30a44f2"
+        "sha": "910abd3b5cacd1b6fbaacf297b73b3cb84533527"
       },
       "homepage": "https://github.com/nina-ai-dev/nina-camera-plugin"
     },
