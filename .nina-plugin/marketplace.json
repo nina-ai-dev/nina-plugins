@@ -69,13 +69,13 @@
       "targets": ["android"],
       "kind": "endpoints",
       "category": "skills/home",
-      "version": "0.1.9",
+      "version": "0.2.0",
       "description": "the camera, when you allow it (its switch): she is told what it sees in words, never a picture or a face (her Gemini models tell the scene, the next when one refuses); photos for her album only with the person's yes (a visitor's named as their signed form); a security mode while everybody is away; needs Nina Pocket 0.1.163",
       "source": {
         "source": "github",
         "repo": "nina-ai-dev/nina-camera-plugin",
         "ref": "main",
-        "sha": "792fafaf495c5e2d757ddcfb596bd94ebf1865fd"
+        "sha": "a51e77dd40d3ae6a9b4c640d9591f9f24e914942"
       },
       "homepage": "https://github.com/nina-ai-dev/nina-camera-plugin"
     },
@@ -84,13 +84,13 @@
       "targets": ["host", "android"],
       "kind": "endpoints",
       "category": "skills/office",
-      "version": "0.1.4",
+      "version": "0.1.6",
       "description": "the office's visitor form (GDPR): when she greets a visitor, the form on her screen, signed there with a pen; the signed PDF kept in her Google Drive (folder Visitors); her WhatsApp groups told \"Visitor arrived at HH:MM. Please be polite.\"; needs Nina 0.7.0 and her Google sign-in",
       "source": {
         "source": "github",
         "repo": "nina-ai-dev/nina-visitor-plugin",
         "ref": "main",
-        "sha": "c0e01cb8b2886d0fbe8f8a2ba2660c024c733565"
+        "sha": "d9fc44ad7e456ba43801e71dae08b138b30d91fb"
       },
       "homepage": "https://github.com/nina-ai-dev/nina-visitor-plugin"
     },
