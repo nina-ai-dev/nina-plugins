@@ -356,13 +356,13 @@
       ],
       "kind": "endpoints",
       "category": "skills/home",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "your Chariot wheelchair over its USB cable: its brake, who drives, the link, and a stop button; needs Nina Pocket 0.1.216",
       "source": {
         "source": "github",
         "repo": "nina-ai-dev/nina-chariot-plugin",
         "ref": "main",
-        "sha": "494f3d12dba9a1e2f23a94e9ec9b78583e818bb6"
+        "sha": "452100036694857d26e3f4d68fbbb1f4d5d64421"
       },
       "homepage": "https://github.com/nina-ai-dev/nina-chariot-plugin"
     }
